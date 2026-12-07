@@ -1,0 +1,256 @@
+
+@font-face{font-family:"Pixelify";src:url(../fonts/pixelify-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Pixelify";src:url(../fonts/pixelify-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(../fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(../fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --azul:#2496FF; --azulapp:#0A6CFF; --hondo:#0E46AA; --cian:#1BFBFD; --oro:#FFC850; --rosa:#FF8CAA;
+  --fondo:#0B1026; --negro:#01020B; --marino:#020F4F; --tarjeta:#161D3F; --tarjeta2:#1F2852;
+  --borde:#3C4675; --texto:#F3F1FF; --suave:#A9B1D6; --titulo:#FFFFFF;
+  --px:4px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:dark;-webkit-tap-highlight-color:rgba(27,251,253,.25)}
+[id]{scroll-margin-top:76px}
+a,button{touch-action:manipulation}
+h1,h2,h3{text-wrap:balance}
+.saltar{position:absolute;left:-999px;top:8px;z-index:9;background:var(--oro);color:var(--negro);padding:8px 12px;font-weight:700}
+.saltar:focus{left:8px}
+.mas:hover,.enlace:hover b{text-decoration:underline}
+body{
+  margin:0; color:var(--texto); font:400 1.0625rem/1.55 "Atkinson",system-ui,sans-serif;
+  background-color:var(--fondo);
+  /* cielo de noche con estrellitas de pixel, como el logo */
+  background-image:
+    radial-gradient(circle at 20px 30px,#78C8FF 1.5px,transparent 2px),
+    radial-gradient(circle at 170px 90px,var(--cian) 1.5px,transparent 2px),
+    radial-gradient(circle at 90px 200px,#EBF0FF 1px,transparent 1.5px),
+    radial-gradient(circle at 260px 260px,var(--oro) 1.5px,transparent 2px),
+    radial-gradient(circle at 300px 40px,#EBF0FF 1px,transparent 1.5px);
+  background-size:340px 320px;
+}
+h1,h2,h3,.marca{font-family:"Pixelify","Atkinson",sans-serif;line-height:1.1;margin:0}
+a{color:#7AA2FF}
+img{max-width:100%}
+.pix{image-rendering:pixelated;image-rendering:crisp-edges}
+.envoltura{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* Borde en escalón de pixel + sombra dura */
+.caja{
+  background:var(--tarjeta); position:relative;
+  box-shadow:
+    0 calc(-1*var(--px)) 0 0 var(--borde), 0 var(--px) 0 0 var(--borde),
+    calc(-1*var(--px)) 0 0 0 var(--borde), var(--px) 0 0 0 var(--borde),
+    calc(2*var(--px)) calc(2*var(--px)) 0 var(--px) var(--negro);
+  margin:var(--px);
+}
+
+/* Cabecera */
+header{position:sticky;top:0;z-index:5;background:var(--negro);border-bottom:var(--px) solid var(--azulapp)}
+header .envoltura{display:flex;align-items:center;gap:12px;height:60px}
+.marca{font-size:1.6rem;font-weight:700;color:var(--titulo);text-decoration:none;display:flex;align-items:center;gap:8px}
+.marca .sprite{--t:40px}
+nav{margin-left:auto;display:flex;gap:18px;font-weight:700}
+nav a{text-decoration:none;color:var(--texto);padding:10px 2px;display:inline-block}
+nav a:hover{color:var(--cian)}
+@media (max-width:640px){
+  nav{gap:14px}
+  nav .opc.largo{display:none}
+  .descargar{display:flex;width:calc(100% - 2*var(--px));justify-content:center;min-height:56px}
+  .app .acciones{flex-direction:column;align-items:stretch}
+  .app .acciones .mas{text-align:center;padding:10px}
+  .enlace{padding:18px;min-height:56px}
+  body{font-size:1.0625rem}
+}
+
+/* Sprites animados: tiras de fotogramas de 32x32, ampliados sin suavizar */
+.sprite{--t:128px;--n:1;display:inline-block;width:var(--t);height:var(--t);background-repeat:no-repeat;background-size:auto 100%;image-rendering:pixelated;image-rendering:crisp-edges;
+  animation:tira var(--d,1.2s) steps(var(--n)) infinite}
+@keyframes tira{from{background-position:0 0}to{background-position:calc(var(--n)*var(--t)*-1) 0}}
+.s-saludo{background-image:url(../img/arviko-saludo.png);--n:8;--d:1.44s}
+.s-reposo{background-image:url(../img/arviko-reposo.png);--n:6;--d:1.5s}
+.s-buscar{background-image:url(../img/arviko-buscar.png);--n:4;--d:1.2s}
+.s-comprar{background-image:url(../img/arviko-comprar.png);--n:4;--d:1s}
+.s-candado{background-image:url(../img/arviko-candado.png);--n:4;--d:1.4s}
+.s-dormir{background-image:url(../img/arviko-dormir.png);--n:2;--d:1.2s}
+.s-baile{background-image:url(../img/arviko-baile.png);--n:8;--d:1.28s}
+.s-anuncio{background-image:url(../img/arviko-anuncio.png);--n:4;--d:.9s}
+
+/* Portada */
+.portada{padding:56px 0 40px;position:relative;overflow:hidden}
+.portada .envoltura{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:center}
+.etiqueta-vieja{display:inline-block;font:700 .85rem "Pixelify",sans-serif;background:var(--oro);color:var(--negro);padding:4px 10px;margin-bottom:18px;letter-spacing:.04em}
+.portada h1{font-size:clamp(2.2rem,6vw,3.6rem);color:var(--titulo)}
+.portada h1 em{font-style:normal;color:var(--cian)}
+.portada p.intro{font-size:1.2rem;max-width:34ch;margin:18px 0 28px}
+.escenario{display:grid;place-items:center;position:relative}
+/* la órbita del logo alrededor de ARVIKO */
+.escenario .sprite{position:relative;z-index:1}
+.escenario::before{content:"";position:absolute;width:105%;aspect-ratio:2.6;left:-2%;top:52%;
+  border:3px solid transparent;border-radius:50%;
+  background:linear-gradient(100deg,var(--azulapp),var(--cian)) border-box;
+  -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  transform:rotate(-14deg);opacity:.85;pointer-events:none}
+.estrella{position:absolute;right:4%;top:24%;width:18px;height:18px;background:var(--cian);
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:brillo 2.4s steps(3) infinite}
+@keyframes brillo{50%{transform:scale(.6);opacity:.6}}
+.escenario .sprite{--t:256px}
+.bocadillo{font:700 1rem "Pixelify",sans-serif;color:var(--titulo);padding:10px 14px;margin-bottom:12px}
+@media (max-width:760px){
+  .portada .envoltura{grid-template-columns:1fr}
+  .escenario{order:-1}
+  .escenario::before{width:88%;left:6%;top:44%}
+  .escenario{margin-bottom:12px}
+  .escenario .sprite{--t:136px}
+  .bocadillo{font-size:.9rem;padding:8px 12px}
+  .portada{padding:28px 0 32px}
+}
+
+/* Botón de descarga */
+.descargar{
+  display:inline-flex;align-items:center;gap:14px;text-decoration:none;
+  background:var(--azulapp);color:#fff;padding:14px 22px;font:700 1.2rem "Pixelify",sans-serif;
+  box-shadow:0 0 0 var(--px) var(--cian),calc(2*var(--px)) calc(2*var(--px)) 0 var(--px) var(--negro);
+  margin:var(--px);transition:transform .08s steps(2)
+}
+.descargar:hover{background:#3D8BFF}
+.descargar:active{transform:translate(var(--px),var(--px));box-shadow:0 0 0 var(--px) var(--cian)}
+.descargar .flecha{display:inline-block;width:20px;height:20px;background:var(--cian);
+  clip-path:polygon(35% 0,65% 0,65% 45%,100% 45%,50% 100%,0 45%,35% 45%)}
+.descargar small{display:block;font:400 .85rem "Atkinson",sans-serif;opacity:.9}
+.dato{font-size:.95rem;color:var(--suave);margin-top:14px}
+
+/* Secciones */
+section{padding:56px 0}
+.titulo{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.titulo h2{font-size:clamp(1.7rem,4vw,2.4rem);color:var(--titulo)}
+.titulo .sprite{--t:72px;flex:none}
+
+.funciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.funcion{padding:20px}
+.funcion h3{font-size:1.25rem;margin-bottom:6px;color:var(--cian)}
+.funcion p{margin:0}
+.funcion-num-vieja{font:700 .8rem "Pixelify",sans-serif;color:var(--oro)}
+.ejemplo{font-family:"Pixelify",sans-serif;background:var(--marino);color:var(--texto);padding:0 4px}
+
+.pantallas{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.pantallas figure{margin:0;width:200px}
+.pantallas img{display:block;width:200px;height:auto;background:var(--fondo)}
+.nota{font-size:.9rem;color:var(--suave);text-align:center;margin-top:14px}
+
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;counter-reset:paso}
+.paso{padding:20px 20px 20px 72px;min-height:110px}
+.paso::before{counter-increment:paso;content:counter(paso);position:absolute;left:18px;top:18px;
+  width:40px;height:40px;display:grid;place-items:center;background:var(--oro);font:700 1.4rem "Pixelify",sans-serif;color:var(--negro)}
+.paso h3,.paso h4{font-family:"Pixelify",sans-serif;font-size:1.15rem;margin:0 0 4px;color:var(--titulo)}
+.paso p{margin:0}
+
+/* Noche: privacidad */
+.noche{background:var(--negro);color:var(--texto);border-top:var(--px) solid var(--cian);border-bottom:var(--px) solid var(--cian)}
+.noche .titulo h2{color:#fff}
+.noche ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 32px}
+.noche li{padding-left:28px;position:relative}
+.noche li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;background:var(--cian)}
+.noche strong{color:var(--cian)}
+
+/* Contacto */
+.enlaces{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.enlace{display:block;padding:20px;text-decoration:none;color:var(--texto)}
+.enlace:hover{background:var(--tarjeta2)}
+.enlace b{display:block;font:700 1.2rem "Pixelify",sans-serif;color:var(--cian);margin-bottom:4px}
+.enlace span{word-break:break-word}
+.asomo{position:relative;height:72px;overflow:hidden;margin-top:24px}
+.asomo .sprite{--t:96px;position:absolute;right:8%;top:16px;animation:tira var(--d) steps(var(--n)) infinite,asomar 6s steps(6) infinite}
+@keyframes asomar{0%,100%{top:72px}20%,80%{top:8px}}
+
+footer{padding:36px 0 48px;border-top:var(--px) solid var(--azulapp);background:#070B1C;font-size:.95rem}
+footer .envoltura{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+footer .sprite{--t:96px}
+footer p{margin:4px 0;overflow-wrap:anywhere}
+@media (max-width:420px){footer .envoltura{grid-template-columns:1fr}footer .sprite{--t:72px}}
+.aviso{color:var(--suave)}
+
+
+/* Apps y juegos */
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+.app{padding:22px;display:flex;flex-direction:column;gap:12px}
+.app-cabeza{display:flex;align-items:center;gap:14px}
+.app-cabeza .sprite{--t:80px;flex:none;background-color:var(--marino)}
+.app h3{font-size:1.5rem;color:var(--titulo)}
+.app .tipo{font-size:.95rem;color:var(--oro);margin:2px 0 0}
+.app p{margin:0}
+.app .datos{font-size:.95rem;color:var(--suave)}
+.app .acciones{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:auto;padding-top:8px}
+.app .descargar{font-size:1.05rem;padding:12px 18px}
+.mas{color:var(--cian);font-weight:700;padding:10px 4px;display:inline-block}
+.proxima{padding:22px;display:grid;place-items:center;text-align:center;color:var(--suave);
+  border:var(--px) dashed var(--borde);min-height:220px;margin:var(--px)}
+.proxima .sprite{--t:80px;opacity:.85}
+.ficha{margin-top:64px}
+.ficha h2{font-size:clamp(1.6rem,4vw,2.2rem);color:var(--titulo);margin-bottom:8px}
+.ficha .sub{color:var(--suave);margin:0 0 24px}
+h3.sub-t{font-size:1.3rem;color:var(--titulo);margin:40px 0 16px}
+.privada{background:var(--negro);padding:24px;margin-top:40px;border-left:var(--px) solid var(--cian)}
+.privada ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 28px}
+.privada li{padding-left:24px;position:relative}
+.privada li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;background:var(--cian)}
+.privada strong{color:var(--cian)}
+.valores{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.valor{padding:20px}
+.valor h3{font-size:1.2rem;color:var(--cian);margin-bottom:6px}
+.valor p{margin:0}
+.quien{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin-bottom:32px}
+.quien .sprite{--t:160px}
+.quien p{font-size:1.15rem;max-width:56ch;margin:0 0 10px}
+@media (max-width:640px){.quien{grid-template-columns:1fr}.quien .sprite{--t:120px}}
+
+@media (prefers-reduced-motion:reduce){
+  .sprite,.estrella,.asomo .sprite{animation:none!important}
+  html{scroll-behavior:auto}
+}
+:focus-visible{outline:var(--px) solid var(--oro);outline-offset:2px}
+.marca{color:var(--titulo)}
+
+/* Página de una app */
+.volver{font-weight:700;color:var(--cian);text-decoration:none;padding:10px 2px;display:inline-block}
+.volver:hover{text-decoration:underline}
+.app-portada{padding:40px 0 24px}
+.app-portada .envoltura{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.app-portada .sprite{--t:180px;background-color:var(--marino)}
+.app-portada h1{font-size:clamp(2.2rem,6vw,3.4rem);color:var(--titulo)}
+.app-portada .tipo{color:var(--oro);margin:6px 0 14px}
+.app-portada p.intro{margin:0 0 22px;font-size:1.15rem;max-width:46ch}
+@media (max-width:640px){.app-portada .envoltura{grid-template-columns:1fr}.app-portada .sprite{--t:120px}}
+.novedad{padding:20px 22px;margin-bottom:22px}
+.novedad h3{font-size:1.25rem;color:var(--titulo)}
+.novedad .fecha{color:var(--oro);margin:4px 0 10px;font-size:.95rem}
+.novedad ul{margin:0;padding-left:20px}
+.novedad li{margin:6px 0}
+details.anteriores summary{cursor:pointer;font-weight:700;color:var(--cian);padding:10px 0}
+.app .ver{position:static}
+
+[data-toca]{cursor:pointer}
+/* Capturas dentro de un marco de teléfono */
+.telefono{width:212px;padding:10px 6px 18px;background:#1a1f38;border-radius:28px;box-shadow:0 0 0 3px var(--borde),6px 6px 0 3px var(--negro);position:relative;margin:0}
+.telefono::before{content:"";display:block;width:56px;height:6px;border-radius:3px;background:var(--borde);margin:0 auto 8px}
+.telefono img{display:block;width:200px;height:auto;border-radius:20px;background:var(--fondo)}
+.telefono figcaption{text-align:center;font-size:.9rem;color:var(--suave);margin-top:10px}
+/* Dibujitos de los pasos */
+.paso{padding:20px}
+.paso::before{display:none}
+.dibujo{display:block;width:64px;height:64px;margin-bottom:10px;image-rendering:pixelated}
+.paso .n{font:700 .95rem "Pixelify",sans-serif;color:var(--oro)}
+/* Preguntas frecuentes */
+.faq details{background:var(--tarjeta);margin:0 var(--px) 16px;box-shadow:0 0 0 var(--px) var(--borde)}
+.faq summary{cursor:pointer;padding:16px 18px;font:700 1.1rem "Pixelify",sans-serif;color:var(--titulo);list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";display:inline-block;width:1.2em;color:var(--cian)}
+.faq details[open] summary::before{content:"−"}
+.faq details p{margin:0;padding:0 18px 16px 40px}
+/* Sobre ARVIKO */
+.poses{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px}
+.pose{padding:18px;text-align:center}
+.pose .sprite{--t:96px}
+.pose p{margin:8px 0 0;font-size:.98rem}
+.historia p{font-size:1.15rem;max-width:62ch}
