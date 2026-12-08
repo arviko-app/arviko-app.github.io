@@ -6,9 +6,19 @@
 <title>ARVIKO Shop, las ofertas de tus grupos ordenadas</title>
 <meta name="description" content="ARVIKO Shop busca en tus grupos de compraventa y te dice dónde sale más barato. Todo en tu teléfono, sin cuentas ni publicidad. Código abierto.">
 <meta name="theme-color" content="#0B1026">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ARVIKO">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://arviko-app.github.io/shop/">
 <meta property="og:title" content="ARVIKO Shop">
-<meta property="og:description" content="ARVIKO Shop busca en tus grupos de compraventa y te dice dónde sale más barato. Todo en tu teléfono, sin cuentas ni publicidad. Código abierto.">
-<meta property="og:image" content="../img/arviko-512.png">
+<meta property="og:description" content="Busca en tus grupos de compraventa y te dice dónde sale más barato. Descárgala directamente, sin cuentas.">
+<meta property="og:image" content="https://arviko-app.github.io/img/portada.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ARVIKO, la mascota azul de pixel, junto al texto: apps y juegos de código abierto">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arviko-app.github.io/img/portada.png">
 <link rel="icon" href="../img/arviko.png">
 <link rel="preload" href="../fonts/pixelify-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/estilo.css">
@@ -35,9 +45,68 @@
     <div>
       <a class="volver" href="../index.html#apps">← Todas las apps</a>
       <h1 translate="no">ARVIKO&nbsp;Shop</h1>
-      <p class="tipo">App para Android. Versión de prueba 0.19, del 5 de diciembre de 2026.</p>
+      <p class="tipo">App para Android, versión de prueba.</p>
       <p class="intro">Leo los grupos de compraventa que tú elijas, ordeno los anuncios y te digo dónde sale mejor. Sin perderte entre mil mensajes.</p>
-      <a id="descargar" class="descargar" href="https://github.com/SirRozerov/ARVIKO-Android/releases/download/v0.19.0-prueba/ARVIKO-Shop-beta-0.19.0.apk"><span class="flecha" aria-hidden="true"></span><span>Descargar ARVIKO Shop<small>APK de 28&nbsp;MB, Android 7 o superior</small></span></a>
+<div id="descargar">
+<!--
+  Botón «Descargar ARVIKO» para https://arviko-app.github.io/
+  Pégalo donde quieras que salga el botón (dentro de <body>). Todo va en este bloque: estilo, botón y script.
+  - Con un toque baja el APK de la última versión publicada en GitHub.
+  - Si el script falla o el navegador no tiene JavaScript, el botón lleva a la página de versiones de GitHub.
+  - Sin cookies, sin rastreo y sin otras webs: solo consulta la lista pública de versiones de GitHub.
+-->
+<style>
+  .arviko-descarga { text-align: center; margin: 24px auto; font-family: system-ui, sans-serif; }
+  .arviko-descarga a.boton {
+    display: inline-block; padding: 16px 32px; border-radius: 16px;
+    background: linear-gradient(135deg, #12C8F0, #0A6CFF); color: #fff;
+    font-size: 1.2rem; font-weight: 700; text-decoration: none;
+    box-shadow: 0 6px 18px rgba(10, 108, 255, .35); transition: transform .15s;
+  }
+  .arviko-descarga a.boton:hover, .arviko-descarga a.boton:focus { transform: scale(1.04); }
+  .arviko-descarga .detalle { margin-top: 8px; font-size: .9rem; opacity: .75; }
+  .arviko-descarga .huella { margin-top: 4px; font-size: .7rem; opacity: .6; word-break: break-all; font-family: monospace; }
+</style>
+
+<div class="arviko-descarga">
+  <a class="boton" id="arviko-boton" href="https://github.com/SirRozerov/ARVIKO-Android/releases" rel="noopener">
+    ⬇ Descargar ARVIKO
+  </a>
+  <div class="detalle" id="arviko-detalle">Android 7 o posterior</div>
+  <div class="huella" id="arviko-huella"></div>
+</div>
+
+<script>
+(function () {
+  var REPO = "SirRozerov/ARVIKO-Android";
+  var PREFIJO = "https://github.com/" + REPO + "/releases/download/";
+  var boton = document.getElementById("arviko-boton");
+  var detalle = document.getElementById("arviko-detalle");
+  var huella = document.getElementById("arviko-huella");
+  function apkDe(v) {
+    return (v.assets || []).filter(function (a) {
+      return /^ARVIKO-Shop.*\.apk$/.test(a.name || "") && String(a.browser_download_url || "").indexOf(PREFIJO) === 0;
+    })[0];
+  }
+  // La lista de versiones (la más nueva primero): vale también para las antiguas de prueba.
+  fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=10", { credentials: "omit", referrerPolicy: "no-referrer" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (lista) {
+      var v = (lista || []).filter(function (x) { return !x.draft && apkDe(x); })[0];
+      if (!v) return; // Sin APK: se queda el enlace a la página de versiones.
+      var apk = apkDe(v);
+      boton.href = apk.browser_download_url;
+      boton.setAttribute("download", apk.name);
+      var version = String(v.tag_name || "").replace(/^v/, "").replace(/-prueba$/, "");
+      var mb = Math.round((apk.size || 0) / 1048576);
+      detalle.textContent = "Versión " + version + " · " + mb + " MB · Android 7 o posterior";
+      var sha = /SHA-?256[^0-9a-fA-F]{0,12}([0-9a-fA-F]{64})/.exec(v.body || "");
+      if (sha) huella.textContent = "SHA-256: " + sha[1].toLowerCase();
+    })
+    .catch(function () { /* Sin conexión o límite de GitHub: el botón ya lleva a la página de versiones. */ });
+})();
+</script>
+</div>
       <p class="dato">Un toque y se descarga. No necesitas cuenta en ningún sitio.</p>
     </div>
   </div>
