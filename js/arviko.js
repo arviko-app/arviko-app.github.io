@@ -20,3 +20,13 @@ if (/^https:\/\//.test(APKLIS_URL)) {
     p.hidden=false;
   });
 }
+
+// Botón de descarga: el APK se abre en otra pestaña para que esta página no se quede
+// esperando a GitHub (si cancelas la descarga, la página sigue igual), y el botón
+// vuelve a su tamaño normal después del toque.
+(function(){
+  var b=document.getElementById('arviko-boton');
+  if(!b)return;
+  b.target='_blank';
+  b.addEventListener('click',function(){setTimeout(function(){b.blur();},300);});
+})();
