@@ -69,7 +69,7 @@
 </style>
 
 <div class="arviko-descarga">
-  <a class="boton" id="arviko-boton" href="https://github.com/SirRozerov/ARVIKO-Android/releases" rel="noopener">
+  <a class="boton" id="arviko-boton" href="https://github.com/SirRozerov/ARVIKO-Shop/releases" rel="noopener">
     ⬇ Descargar ARVIKO Shop
   </a>
   <div class="detalle" id="arviko-detalle">Android 7 o posterior</div>
@@ -78,7 +78,7 @@
 
 <script>
 (function () {
-  var REPO = "SirRozerov/ARVIKO-Android";
+  var REPO = "SirRozerov/ARVIKO-Shop";
   var PREFIJO = "https://github.com/" + REPO + "/releases/download/";
   var boton = document.getElementById("arviko-boton");
   var detalle = document.getElementById("arviko-detalle");
@@ -132,8 +132,8 @@
     <div class="titulo"><span class="sprite s-reposo" aria-hidden="true"></span><h2>Así me veo</h2></div>
     <div class="pantallas" style="margin-top:0">
       <figure class="telefono"><img src="../img/vista-buscar.svg" width="200" height="422" loading="lazy" alt="Pantalla Buscar: ofertas ordenadas por precio"><figcaption>Buscar</figcaption></figure>
-      <figure class="telefono"><img src="../img/vista-tendencias.svg" width="200" height="422" loading="lazy" alt="Pantalla Tendencias: tasa de hoy y precios de la semana"><figcaption>Tendencias</figcaption></figure>
-      <figure class="telefono"><img src="../img/vista-lista.svg" width="200" height="422" loading="lazy" alt="Pantalla Lista de la compra con el total estimado"><figcaption>Lista de la compra</figcaption></figure>
+      <figure class="telefono"><img src="../img/shop-0.21-tendencias.jpg" width="200" height="406" loading="lazy" alt="Pantalla Tendencias: el dólar, el euro y el MLC de tus grupos, con su gráfica de los últimos días"><figcaption>Tendencias</figcaption></figure>
+      <figure class="telefono"><img src="../img/shop-0.21-lista.jpg" width="200" height="406" loading="lazy" alt="Pantalla Lista de la compra: lo que vas a comprar, dónde está más barato y el total estimado"><figcaption>Lista de la compra</figcaption></figure>
     </div>
     <p class="nota">Imágenes ilustrativas con datos inventados.</p>
   </div>
@@ -143,21 +143,36 @@
   <div class="envoltura">
     <div class="titulo"><span class="sprite s-anuncio" aria-hidden="true"></span><h2>Novedades</h2></div>
     <article class="novedad caja">
-      <h3>Versión 0.20, la primera oficial</h3>
-      <p class="fecha">7 de diciembre de 2026</p>
+      <h3>Versión 0.21</h3>
+      <p class="fecha">8 de diciembre de 2026</p>
       <ul>
-        <li><strong>Tengo más vida:</strong> te saludo al abrir, busco con mi lupa, celebro con confeti cuando encuentro ofertas y me duermo si dejas el teléfono quieto.</li>
-        <li><strong>Cinco bailes:</strong> desliza para actualizar y bailo algo distinto cada vez.</li>
-        <li><strong>Resumen al abrir:</strong> cuántas ofertas nuevas hay de lo que sigues y si algo guardado bajó de precio.</li>
-        <li><strong>Filtros de un toque:</strong> «Hoy», «7 días» y «Más barato», arriba de todo.</li>
-        <li><strong>Etiquetas de color:</strong> «Nuevo», «Bajó de precio» y «Posiblemente vendido».</li>
-        <li><strong>Negro puro:</strong> un fondo totalmente negro que gasta menos batería.</li>
-        <li><strong>Búsqueda más fiel</strong> y ofertas más claras, con un icono para cada tipo.</li>
-        <li><strong>Escríbenos por correo</strong> desde la app, sin necesitar cuenta de GitHub.</li>
+        <li><strong>¿Es buen precio?</strong> En cada oferta te digo si está barata, normal o cara comparada con los últimos 30 días de tus grupos (cuando hay datos suficientes).</li>
+        <li><strong>Widget con la tasa del día</strong> para tu pantalla de inicio. Si tienes PIN, no enseña cifras.</li>
+        <li><strong>Preguntas listas para el vendedor:</strong> «¿Sigue disponible?», «¿Tiene domicilio?»… Las copio y tú solo las pegas en el chat.</li>
+        <li><strong>Resumen semanal</strong> (si lo activas): los domingos te cuento lo que más subió y bajó en tus grupos.</li>
+        <li><strong>Búsquedas recientes y «Lo más anunciado hoy»</strong> al abrir Buscar. Las recientes se guardan cifradas y puedes borrarlas.</li>
+        <li><strong>Precio puesto en casa:</strong> si el anuncio dice cuánto cuesta el domicilio, te enseño el total.</li>
+        <li><strong>Compartir como imagen</strong> la tasa del día o el precio de una oferta, sin datos del vendedor ni del grupo.</li>
+        <li><strong>Vista compacta:</strong> más ofertas en cada pantalla.</li>
+        <li><strong>Mejor con letra grande</strong> y en pantallas pequeñas: los nombres y los botones ya no se descolocan.</li>
       </ul>
     </article>
     <details class="anteriores">
       <summary>Versiones anteriores</summary>
+      <article class="novedad caja">
+        <h3>Versión 0.20, la primera oficial</h3>
+        <p class="fecha">7 de diciembre de 2026</p>
+        <ul>
+          <li><strong>Tengo más vida:</strong> te saludo al abrir, busco con mi lupa, celebro con confeti cuando encuentro ofertas y me duermo si dejas el teléfono quieto.</li>
+          <li><strong>Cinco bailes:</strong> desliza para actualizar y bailo algo distinto cada vez.</li>
+          <li><strong>Resumen al abrir:</strong> cuántas ofertas nuevas hay de lo que sigues y si algo guardado bajó de precio.</li>
+          <li><strong>Filtros de un toque:</strong> «Hoy», «7 días» y «Más barato», arriba de todo.</li>
+          <li><strong>Etiquetas de color:</strong> «Nuevo», «Bajó de precio» y «Posiblemente vendido».</li>
+          <li><strong>Negro puro:</strong> un fondo totalmente negro que gasta menos batería.</li>
+          <li><strong>Búsqueda más fiel</strong> y ofertas más claras, con un icono para cada tipo.</li>
+          <li><strong>Escríbenos por correo</strong> desde la app, sin necesitar cuenta de GitHub.</li>
+        </ul>
+      </article>
   <article class="novedad caja">
         <h3>Versión 0.19</h3>
         <p class="fecha">5 de diciembre de 2026</p>
@@ -201,7 +216,7 @@
   <div class="envoltura">
     <div class="titulo"><span class="sprite s-buscar" aria-hidden="true"></span><h2>Preguntas frecuentes</h2></div>
     <div class="faq">
-      <details><summary>¿Es seguro instalarla?</summary><p>Sí. El código es abierto: cualquiera puede revisar lo que hace. Android puede avisarte porque no viene de Play Store; es normal en apps que se descargan directamente. Descárgala solo desde esta página o desde nuestro GitHub.</p><p>Si sabes comprobarlo, este es el código SHA-256 del APK oficial: <code class="sha">652c1551e187e0dd706a6cf799fd394054c800563c302eb80ae58cbdf2a687bc</code></p></details>
+      <details><summary>¿Es seguro instalarla?</summary><p>Sí. El código es abierto: cualquiera puede revisar lo que hace. Android puede avisarte porque no viene de Play Store; es normal en apps que se descargan directamente. Descárgala solo desde esta página o desde nuestro GitHub.</p><p>Si sabes comprobarlo, este es el código SHA-256 del APK oficial: <code class="sha">07c17dd2a5c9b8458de080ff47c737aac23ad7dfb396fd1f5febda48d12aa1d0</code></p></details>
       <details><summary>¿Qué permisos pide?</summary><p>Solo tres: <strong>Internet</strong>, para leer tus grupos y ver si hay versión nueva; <strong>notificaciones</strong>, para las alertas de precio; y seguir leyendo en segundo plano mientras actualiza. No pide contactos, fotos, ubicación, cámara ni micrófono.</p></details>
       <details><summary>¿Puede escribir en mis grupos o ver mis chats?</summary><p>No. Solo lee los grupos de compraventa que tú eliges. No tiene ninguna función para enviar mensajes.</p></details>
       <details><summary>¿Cómo me entero de una versión nueva?</summary><p>La app te avisa sola y te deja descargarla en un toque. También lo anunciamos en Instagram y en el canal de WhatsApp.</p></details>
@@ -233,7 +248,7 @@
       <a class="enlace caja" href="https://www.instagram.com/arviko.app" rel="noopener"><b>Instagram</b><span>@arviko.app, novedades y videos</span></a>
       <a class="enlace caja" href="https://whatsapp.com/channel/0029Vb9UwaRF6sn1kFGo6n2e" rel="noopener"><b>Canal de WhatsApp</b><span>Avisos de versiones nuevas</span></a>
       <a class="enlace caja" href="mailto:arviko.app@gmail.com?subject=Reporte%20ARVIKO"><b>Reportar un error</b><span>arviko.app@gmail.com</span></a>
-      <a class="enlace caja" href="https://github.com/SirRozerov/ARVIKO-Android" rel="noopener"><b>Código abierto</b><span>El código de ARVIKO Shop en GitHub</span></a>
+      <a class="enlace caja" href="https://github.com/SirRozerov/ARVIKO-Shop" rel="noopener"><b>Código abierto</b><span>El código de ARVIKO Shop en GitHub</span></a>
     </div>
     <div class="asomo" aria-hidden="true"><span class="sprite s-baile"></span></div>
   </div>
@@ -246,7 +261,7 @@
     <span class="sprite s-dormir" role="img" aria-label="ARVIKO duerme"></span>
     <div>
       <p class="marca" style="font-size:1.2rem" translate="no">ARVIKO</p>
-      <p class="aviso"><a href="https://github.com/SirRozerov/ARVIKO-Android" rel="noopener" style="display:inline-block;padding:10px 0">Ver el código de ARVIKO Shop</a> (licencia GPL-3.0)</p>
+      <p class="aviso"><a href="https://github.com/SirRozerov/ARVIKO-Shop" rel="noopener" style="display:inline-block;padding:10px 0">Ver el código de ARVIKO Shop</a> (licencia GPL-3.0)</p>
       <p class="aviso">Proyecto ARVIKO. Las apps son de código abierto y se ofrecen sin garantía.</p>
       <p class="aviso">Letras Pixelify Sans y Atkinson Hyperlegible (licencia OFL).</p>
     </div>
