@@ -274,3 +274,72 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   -webkit-mask-image:linear-gradient(to right,#000 0,#000 max(10px,calc(50% - 530px)),transparent max(18px,calc(50% - 520px)),transparent min(calc(100% - 18px),calc(50% + 520px)),#000 min(calc(100% - 10px),calc(50% + 530px)));
           mask-image:linear-gradient(to right,#000 0,#000 max(10px,calc(50% - 530px)),transparent max(18px,calc(50% - 520px)),transparent min(calc(100% - 18px),calc(50% + 520px)),#000 min(calc(100% - 10px),calc(50% + 530px)));
 }
+
+/* ===== Pulido visual: escala de espacios, estados y movimiento suave ===== */
+:root{--e1:4px;--e2:8px;--e3:12px;--e4:16px;--e5:24px;--e6:32px;--e7:48px;--e8:64px}
+
+section{padding:clamp(var(--e7),8vw,88px) 0}
+.titulo{margin-bottom:var(--e6)}
+.titulo h2{position:relative;padding-bottom:var(--e3)}
+.titulo h2::after{content:"";position:absolute;left:0;bottom:0;width:48px;height:var(--px);
+  background:linear-gradient(90deg,var(--cian) 0 66%,var(--oro) 66% 100%)}
+.portada h1{letter-spacing:.01em}
+.portada p.intro{color:#DCDDF2;line-height:1.6}
+
+/* Bocadillo con colita de pixel */
+.bocadillo::after{content:"";position:absolute;left:50%;bottom:calc(-3*var(--px));width:calc(3*var(--px));height:calc(3*var(--px));
+  margin-left:calc(-1.5*var(--px));background:var(--tarjeta);
+  clip-path:polygon(0 0,100% 0,33% 100%,33% 66%,0 66%);box-shadow:none}
+
+/* Botón principal: se levanta un pixel al pasar */
+.descargar{transition:transform .12s steps(2),box-shadow .12s steps(2),background-color .12s}
+.descargar:hover{transform:translate(calc(-1*var(--px)),calc(-1*var(--px)));
+  box-shadow:0 0 0 var(--px) var(--cian),calc(3*var(--px)) calc(3*var(--px)) 0 var(--px) var(--negro)}
+
+/* Tarjetas que se tocan: se levantan y muestran una flechita */
+.enlace{position:relative;padding-right:calc(var(--e5) + 20px);transition:transform .12s steps(2),background-color .12s}
+.enlace::after{content:"";position:absolute;right:var(--e4);top:50%;width:12px;height:12px;margin-top:-6px;background:var(--cian);
+  clip-path:polygon(0 0,34% 0,100% 50%,34% 100%,0 100%,66% 50%);transition:transform .12s steps(2)}
+.enlace:hover,.enlace:focus-visible{transform:translate(calc(-1*var(--px)),calc(-1*var(--px)))}
+.enlace:hover::after,.enlace:focus-visible::after{transform:translateX(var(--px))}
+.enlace:active{transform:none}
+.enlace span{color:var(--suave)}
+
+/* Tarjetas de la app y de valores: aire y un acento de color arriba */
+.app{padding:var(--e5);gap:var(--e3)}
+.app-cabeza{gap:var(--e4)}
+.valores{gap:var(--e5)}
+.valor{padding:var(--e5) var(--e5) var(--e5);border-top:var(--px) solid var(--cian)}
+.valor:nth-child(2){border-top-color:var(--oro)}
+.valor:nth-child(3){border-top-color:var(--rosa)}
+.valor:nth-child(2) h3{color:var(--oro)}
+.valor:nth-child(3) h3{color:var(--rosa)}
+.valor h3{margin-bottom:var(--e2)}
+.valor p{color:#DCDDF2}
+.enlaces{gap:var(--e5)}
+.proxima{gap:var(--e3)}
+.proxima p{margin:var(--e2) 0 0}
+
+/* Menú: rayita de pixel bajo el enlace */
+nav a{position:relative}
+nav a::after{content:"";position:absolute;left:2px;right:2px;bottom:4px;height:var(--px);background:var(--cian);
+  transform:scaleX(0);transform-origin:left;transition:transform .15s steps(3)}
+nav a:hover::after,nav a:focus-visible::after{transform:scaleX(1)}
+
+/* Movimiento suave: ARVIKO flota y las secciones aparecen al bajar (solo si el teléfono lo permite) */
+@media (prefers-reduced-motion:no-preference){
+  .escenario .sprite[data-toca]{animation:tira var(--d) steps(var(--n)) infinite,flotar 3s steps(4) infinite}
+  @keyframes flotar{50%{translate:0 calc(-2*var(--px))}}
+  @supports (animation-timeline:view()){
+    .app,.proxima,.valor,.enlace,.quien,.novedad,.faq details{animation:aparecer linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+    @keyframes aparecer{from{opacity:0;translate:0 var(--e4)}}
+  }
+}
+
+@media (max-width:640px){
+  .app,.valor{padding:var(--e4) calc(var(--e4) + 2px)}
+  .enlace{padding:var(--e4) calc(var(--e5) + 18px) var(--e4) calc(var(--e4) + 2px)}
+  .titulo{margin-bottom:var(--e5)}
+}
+.enlaces{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.enlace span{word-break:normal;overflow-wrap:anywhere}
