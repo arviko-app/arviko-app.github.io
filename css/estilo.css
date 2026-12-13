@@ -31,6 +31,8 @@ body{
   background-size:340px 320px;
 }
 h1,h2,h3,.marca{font-family:"Pixelify","Atkinson",sans-serif;line-height:1.1;margin:0}
+/* Pixelify junta fi, fl y ff en un solo símbolo que se lee mal; !important porque el atajo font: lo reactiva */
+*{font-variant-ligatures:none!important}
 a{color:#7AA2FF}
 img{max-width:100%}
 .pix{image-rendering:pixelated;image-rendering:crisp-edges}
@@ -221,6 +223,7 @@ h3.sub-t{font-size:1.3rem;color:var(--titulo);margin:40px 0 16px}
 .app-portada h1{font-size:clamp(2.2rem,6vw,3.4rem);color:var(--titulo)}
 .app-portada .tipo{color:var(--oro);margin:6px 0 14px}
 .app-portada p.intro{margin:0 0 22px;font-size:1.15rem;max-width:46ch}
+.app-portada:has(.s-candado)+section{padding-top:0}
 @media (max-width:640px){.app-portada .envoltura{grid-template-columns:1fr}.app-portada .sprite{--t:120px}}
 .novedad{padding:20px 22px;margin-bottom:22px}
 .novedad h3{font-size:1.25rem;color:var(--titulo)}
