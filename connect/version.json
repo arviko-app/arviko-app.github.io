@@ -1,7 +1,7 @@
 {
-  "versionCode": 117,
-  "versionName": "1.4.0",
-  "url": "https://arviko-app.github.io/connect/ARVIKO-Connect-1.4.0.apk",
-  "sha256": "43111bf52e48028a8a9dfeffca1f035c78c48eb6ce5829abf988de90c668fa9e",
-  "notas": "Aviso automático de poco tiempo en Nauta, cierre de sesión a la hora que elijas, botón de velocidad en la pantalla Nauta y pantallas pequeñas mejor ajustadas."
+  "versionCode": 118,
+  "versionName": "1.4.1",
+  "url": "https://arviko-app.github.io/connect/ARVIKO-Connect-1.4.1.apk",
+  "sha256": "10382df30b23b8ea3add99beaf28eaaf453c495e43a6c87f0f6f1af32c0d3098",
+  "notas": "Arreglo: ya no aparece «Datos 1 GB» cuando no tienes datos móviles; ahora muestra 0 MB."
 }
