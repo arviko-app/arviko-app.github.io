@@ -1,7 +1,7 @@
 {
-  "versionCode": 118,
-  "versionName": "1.4.1",
-  "url": "https://arviko-app.github.io/connect/ARVIKO-Connect-1.4.1.apk",
-  "sha256": "10382df30b23b8ea3add99beaf28eaaf453c495e43a6c87f0f6f1af32c0d3098",
-  "notas": "Arreglo: ya no aparece «Datos 1 GB» cuando no tienes datos móviles; ahora muestra 0 MB."
+  "versionCode": 123,
+  "versionName": "1.5.0",
+  "url": "https://arviko-app.github.io/connect/ARVIKO-Connect-1.5.0.apk",
+  "sha256": "9e6b32157ccf94ea2db361edce3b21750c184732c3bfc26f5f208b6f365ccf92",
+  "notas": "Nuevo Modo cristal (Más → Apariencia, apagado de fábrica): barra, menú, saldo, botones y avisos con efecto cristal azulado."
 }
