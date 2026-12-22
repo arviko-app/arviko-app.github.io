@@ -1,7 +1,7 @@
 {
-  "versionCode": 124,
-  "versionName": "1.6.0",
-  "url": "https://arviko-app.github.io/connect/ARVIKO-Connect-1.6.0.apk",
-  "sha256": "dd02eb5c3eb6bd847c439e09b7a4de4a2fdc07a8ed6e5c02ae15011cf3124431",
-  "notas": "Diseño nuevo en todas las pantallas: más ordenado y con más a la vista. Además, arreglos en Nauta, recargas, avisos y Modo cristal."
+  "versionCode": 126,
+  "versionName": "1.6.1",
+  "url": "https://arviko-app.github.io/connect/ARVIKO-Connect-1.6.1.apk",
+  "sha256": "30a5e659389dd53af177343956d1b577385cd966ff03921798baf8af61cfd60d",
+  "notas": "Widgets en azul ARVIKO y Ayuda con los nombres de menú de ahora."
 }
