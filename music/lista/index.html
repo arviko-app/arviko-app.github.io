@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Te pasaron una lista · ARVIKO Music</title>
+<meta name="description" content="Una lista de canciones hecha en ARVIKO Music. Mira cuáles tienes en tu teléfono.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1026">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ARVIKO">
+<meta property="og:title" content="Te pasaron una lista de música">
+<meta property="og:description" content="Ábrela en ARVIKO Music y mira cuáles tienes.">
+<meta property="og:image" content="https://arviko-app.github.io/img/portada.png">
+<link rel="icon" href="../../img/arviko.png">
+<link rel="stylesheet" href="../../css/estilo.css">
+<style>
+  .lista { max-width: 640px; margin: 0 auto; padding: 32px 20px 64px; }
+  .lista h1 { overflow-wrap: anywhere; margin: 12px 0 4px; }
+  .canciones { list-style: none; padding: 0; margin: 24px 0; }
+  .canciones li { padding: 10px 0; border-bottom: 1px solid rgba(127, 127, 127, .3); overflow-wrap: anywhere; }
+  .canciones span { display: block; opacity: .75; font-size: .92rem; }
+  .boton-lista { display: block; text-align: center; padding: 16px 24px; border-radius: 16px; background: #0A6CFF; color: #fff; font-size: 1.15rem; font-weight: 700; text-decoration: none; margin: 20px 0 10px; }
+  .boton-lista:focus-visible { outline: 3px solid #1BFBFD; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main class="lista">
+  <a class="marca" href="../index.html" translate="no"><span class="sprite s-baile" aria-hidden="true"></span>ARVIKO&nbsp;Music</a>
+  <h1 id="nombre">Te pasaron una lista</h1>
+  <p id="cuantas">Ábrela en ARVIKO Music para ver sus canciones.</p>
+  <a class="boton-lista" id="abrir" href="../index.html" hidden>Abrir en ARVIKO Music</a>
+  <p>¿No tienes la app? <a href="../index.html#descargar">Descárgala aquí</a> y después vuelve a tocar el enlace.</p>
+  <ul class="canciones" id="canciones"></ul>
+  <p>Una lista lleva solo los nombres, no la música. La lista viaja dentro del enlace y se lee en tu teléfono: esta página no la guarda ni la manda a ninguna parte.</p>
+</main>
+<script>
+(function () {
+  var MAX = 300000;
+  function id(x) { return document.getElementById(x); }
+  function malo() { id("nombre").textContent = "Este enlace no trae una lista"; id("cuantas").textContent = "Puede que se haya cortado al copiarlo. Pide que te lo manden otra vez."; }
+
+  async function soltar(bytes) {
+    var lector = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader();
+    var partes = [], total = 0;
+    for (;;) {
+      var r = await lector.read();
+      if (r.done) break;
+      total += r.value.length;
+      if (total > MAX) { lector.cancel(); throw new Error("demasiado grande"); }
+      partes.push(r.value);
+    }
+    return new Blob(partes).text();
+  }
+
+  async function mostrar() {
+    id("abrir").hidden = true;
+    id("canciones").textContent = "";
+    var dato = location.hash.slice(1);
+    if (!/^1[A-Za-z0-9_-]+$/.test(dato)) return malo();
+    id("abrir").href = "arviko-music://lista#" + dato;
+    id("abrir").hidden = false;
+    // Los navegadores viejos no saben descomprimir: les queda el botón, que es lo importante.
+    if (typeof DecompressionStream === "undefined") return;
+    try {
+      var crudo = atob(dato.slice(1).replace(/-/g, "+").replace(/_/g, "/"));
+      var texto = await soltar(Uint8Array.from(crudo, function (c) { return c.charCodeAt(0); }));
+      var lineas = texto.split("\n");
+      var canciones = lineas.slice(1).filter(function (l) { return l.split("\t")[0].trim(); }).slice(0, 1000);
+      if (!canciones.length) throw new Error("vacía");
+      id("nombre").textContent = lineas[0].trim().slice(0, 80) || "Lista compartida";
+      id("cuantas").textContent = canciones.length === 1 ? "1 canción" : canciones.length + " canciones";
+      canciones.forEach(function (l) {
+        var partes = l.split("\t"), li = document.createElement("li"), b = document.createElement("b"), s = document.createElement("span");
+        b.textContent = partes[0].slice(0, 200); s.textContent = (partes[1] || "").slice(0, 200);
+        li.append(b, s); id("canciones").append(li);
+      });
+    } catch (e) { id("abrir").hidden = true; malo(); }
+  }
+  window.addEventListener("hashchange", mostrar);
+  mostrar();
+})();
+</script>
+</body>
+</html>
