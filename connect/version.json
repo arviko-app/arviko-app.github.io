@@ -1,7 +1,7 @@
 {
-  "versionCode": 123,
-  "versionName": "1.5.0",
-  "url": "https://arviko-app.github.io/connect/ARVIKO-Connect-1.5.0.apk",
-  "sha256": "9e6b32157ccf94ea2db361edce3b21750c184732c3bfc26f5f208b6f365ccf92",
-  "notas": "Nuevo Modo cristal (Más → Apariencia, apagado de fábrica): barra, menú, saldo, botones y avisos con efecto cristal azulado."
+  "versionCode": 124,
+  "versionName": "1.6.0",
+  "url": "https://arviko-app.github.io/connect/ARVIKO-Connect-1.6.0.apk",
+  "sha256": "dd02eb5c3eb6bd847c439e09b7a4de4a2fdc07a8ed6e5c02ae15011cf3124431",
+  "notas": "Diseño nuevo en todas las pantallas: más ordenado y con más a la vista. Además, arreglos en Nauta, recargas, avisos y Modo cristal."
 }
