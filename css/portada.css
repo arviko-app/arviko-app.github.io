@@ -1,0 +1,97 @@
+.escena{position:relative;text-align:center;padding:12px 0 24px;overflow:hidden}
+.opcion{position:absolute;opacity:0;width:1px;height:1px;left:50%;top:360px}
+.haz{position:absolute;left:50%;top:26px;width:1500px;height:1040px;margin-left:-750px;pointer-events:none;
+  background:conic-gradient(from 142deg at 50% 0,rgba(120,170,255,0) 0deg,rgba(120,170,255,.07) 8deg,rgba(150,190,255,.36) 38deg,rgba(120,170,255,.07) 68deg,rgba(120,170,255,0) 76deg);
+  -webkit-mask-image:linear-gradient(#000 20%,transparent 92%);mask-image:linear-gradient(#000 20%,transparent 92%)}
+.mascota{position:relative;height:64px}
+.mascota .sprite{--t:64px;display:none}
+.saludo{position:relative}
+.saludo h1{font-size:clamp(2.4rem,6.2vw,4.8rem);line-height:1.02;letter-spacing:-.025em;max-width:13ch;margin:30px auto 0}
+.saludo .intro{color:var(--suave);font-size:1.2rem;max-width:40ch;margin:18px auto 26px}
+
+.pestanas{position:relative;display:inline-flex;gap:4px;padding:5px;border-radius:14px;background:#15171C;box-shadow:inset 0 0 0 1px var(--linea);scroll-margin-top:110px}
+.pestana{cursor:pointer;min-width:112px;padding:12px 18px;border-radius:10px;font-weight:700;font-size:1.1rem;color:var(--suave);transition:background-color .2s,color .2s}
+.pestana:hover{color:#fff}
+
+.fichas{position:relative;display:grid;margin-top:22px}
+.ficha-app{grid-area:1/1;visibility:hidden}
+.ficha-app p{margin:0 auto}
+.que-es{max-width:46ch;font-size:1.1rem}
+.ficha-app .arviko-descarga{margin:18px auto 14px}
+.independiente{color:#9096A3;font-size:.94rem;max-width:52ch}
+
+.trio{position:relative;height:540px;margin-top:40px;-webkit-mask-image:linear-gradient(#000 68%,transparent);mask-image:linear-gradient(#000 68%,transparent)}
+.trio .tel{position:absolute;left:50%;top:6px;width:290px;margin-left:-145px;cursor:pointer;z-index:1;--x:236px;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .5s}
+
+/* Cada opción marcada enseña su mascota y su ficha, y trae su teléfono al centro.
+   Se usa «~» y no :has() porque muchos teléfonos de aquí tienen navegadores viejos. */
+#ver-shop:checked~.mascota .solo-shop,#ver-connect:checked~.mascota .solo-connect,#ver-music:checked~.mascota .solo-music{display:inline-block}
+#ver-shop:checked~.fichas .solo-shop,#ver-connect:checked~.fichas .solo-connect,#ver-music:checked~.fichas .solo-music{visibility:visible}
+#ver-shop:checked~.pestanas .de-shop,#ver-connect:checked~.pestanas .de-connect,#ver-music:checked~.pestanas .de-music{background:#2B2F39;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+#ver-shop:focus-visible~.pestanas .de-shop,#ver-connect:focus-visible~.pestanas .de-connect,#ver-music:focus-visible~.pestanas .de-music{outline:3px solid var(--foco);outline-offset:2px}
+#ver-shop:checked~.trio .tel-shop,#ver-connect:checked~.trio .tel-connect,#ver-music:checked~.trio .tel-music{z-index:3}
+#ver-shop:checked~.trio .tel-music,#ver-connect:checked~.trio .tel-shop,#ver-music:checked~.trio .tel-connect{transform:perspective(1400px) translate(calc(-1*var(--x)),56px) rotateY(24deg);filter:brightness(.62)}
+#ver-shop:checked~.trio .tel-connect,#ver-connect:checked~.trio .tel-music,#ver-music:checked~.trio .tel-shop{transform:perspective(1400px) translate(var(--x),56px) rotateY(-24deg);filter:brightness(.62)}
+
+.sala{padding:72px 0}
+.sala .envoltura{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.sala h2,.proyecto h2{font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.06;letter-spacing:-.02em}
+.sala p{color:var(--suave);max-width:44ch;margin:14px 0 0}
+.sala .grande{margin-top:20px}
+.sala strong{color:var(--texto)}
+.sala .acciones{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:28px}
+.junto{white-space:nowrap}
+.duo{display:flex;justify-content:center;gap:22px;height:600px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}
+.duo .tel{width:260px;flex:none;align-self:flex-start;margin-top:20px}
+.duo .tel+.tel{margin-top:92px}
+
+.proyecto{border-top:1px solid var(--linea)}
+.proyecto .envoltura{display:grid;grid-template-columns:1fr 1.6fr;gap:64px}
+.proyecto h2{font-size:clamp(1.9rem,3.2vw,2.5rem)}
+.proyecto dl{margin:0 0 12px}
+.proyecto dl div{border-top:1px solid var(--linea);padding:18px 0;display:grid;grid-template-columns:210px 1fr;gap:20px}
+.proyecto dt{font-weight:700}
+.proyecto dd{margin:0;color:var(--suave)}
+
+@media (min-width:761px){
+  .al-reves .duo{order:-1}
+  .al-reves .envoltura{grid-template-columns:1.1fr 1fr}
+}
+@media (max-width:760px){
+  .haz{width:1100px;height:900px;margin-left:-550px}
+  .saludo h1{font-size:clamp(2.5rem,12vw,4rem);margin-top:26px}
+  .saludo .intro{font-size:1.1rem;margin:16px auto 24px}
+  .saludo .intro,.que-es,.independiente,.escena .detalle{text-wrap:balance}
+  .pestana{min-width:0;padding:12px 20px;font-size:1.05rem}
+  .escena .arviko-descarga a.boton{display:inline-flex;padding:0 22px}
+  .trio{height:470px;margin-top:34px}
+  .trio .tel{width:250px;margin-left:-125px;--x:185px}
+  .sala{padding:52px 0}
+  .sala .envoltura,.proyecto .envoltura{grid-template-columns:minmax(0,1fr);gap:28px}
+  .duo{height:400px;gap:12px}
+  .duo .tel{width:47%}
+  .duo .tel+.tel{margin-top:64px}
+  .proyecto dl div{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px}
+  @supports (display:contents){
+    .sala{overflow:hidden}
+    .sala .envoltura{grid-template-columns:minmax(0,1fr) 46%;grid-template-rows:auto auto 1fr auto;gap:0 20px;align-items:start}
+    .sala .envoltura>div:not(.duo){display:contents}
+    .sala h2{grid-column:1/-1;margin-bottom:8px}
+    .sala p{grid-column:1;font-size:1rem}
+    .sala .acciones{grid-column:1/-1;grid-row:4;margin-top:24px;gap:8px 16px}
+    .sala .btn{padding:0 18px;font-size:1rem}
+    .duo{grid-column:2;grid-row:2/4;height:auto;max-height:480px}
+    .duo .tel{width:100%;max-width:230px;margin-top:14px}
+    .duo .tel+.tel{display:none}
+    .al-reves .envoltura{grid-template-columns:46% minmax(0,1fr)}
+    .al-reves p{grid-column:2}
+    .al-reves .duo{grid-column:1}
+  }
+}
+@media (max-width:520px){
+  .trio{height:86vw}
+  .trio .tel{width:45vw;margin-left:-22.5vw;--x:29vw}
+}
+@media (prefers-reduced-motion:reduce){.trio .tel,.pestana{transition:none}}
+@media (max-width:380px){.escena .arviko-descarga .detalle{font-size:.92rem;margin-left:-10px;margin-right:-10px}}

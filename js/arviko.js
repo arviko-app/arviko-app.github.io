@@ -30,3 +30,15 @@ if (/^https:\/\//.test(APKLIS_URL)) {
   b.target='_blank';
   b.addEventListener('click',function(){setTimeout(function(){b.blur();},300);});
 })();
+
+// Los botones de más abajo descargan lo mismo que el botón principal de cada app, así
+// la versión se cambia en un solo sitio. Sin JavaScript llevan a la página de la app.
+document.querySelectorAll('[data-copia]').forEach(function(a){
+  a.addEventListener('click',function(){
+    var b=document.getElementById(a.getAttribute('data-copia'));
+    if(!b)return;
+    a.href=b.href;
+    if(b.hasAttribute('download'))a.setAttribute('download',b.getAttribute('download'));
+    if(b.target)a.target=b.target;
+  });
+});

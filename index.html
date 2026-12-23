@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ARVIKO, apps hechas con cariño</title>
 <meta name="description" content="ARVIKO es un proyecto de apps de código abierto, con una mascota azul de pixel. Descárgalas directamente, sin cuentas.">
-<meta name="theme-color" content="#0B1026">
+<meta name="theme-color" content="#0B0C0F">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ARVIKO">
 <meta property="og:locale" content="es_ES">
@@ -20,14 +20,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://arviko-app.github.io/img/portada.png">
 <link rel="icon" href="img/arviko.png">
-<link rel="preload" href="fonts/pixelify-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/portada.css">
 </head>
 <body>
 <a class="saltar" href="#apps">Saltar a las apps</a>
 <header>
   <div class="envoltura">
-    <a class="marca" href="index.html" translate="no"><span class="sprite s-reposo" aria-hidden="true"></span>ARVIKO</a>
+    <a class="marca" href="index.html" translate="no">ARVIKO</a>
     <nav aria-label="Secciones">
       <a href="#apps">Apps</a>
       <a class="opc largo" href="sobre/index.html">Sobre ARVIKO</a>
@@ -38,32 +39,29 @@
 
 <main id="inicio">
 
-<section class="portada">
-  <div class="envoltura">
-    <div>
-      <h1>Hola, soy ARVIKO. Aquí viven nuestras apps.</h1>
-      <p class="intro">Hacemos apps pequeñas y útiles, pensadas para Cuba, en código abierto. Descárgalas aquí con un toque, sin cuentas y sin complicarte.</p>
-      <a class="descargar" href="#apps"><span class="flecha" aria-hidden="true"></span><span>Ver las apps</span></a>
-    </div>
-    <div class="escenario">
-      <div class="bocadillo caja">¡Bienvenido a mi casa!</div>
-      <span class="estrella" aria-hidden="true"></span>
-      <span class="sprite s-saludo" role="img" aria-label="ARVIKO, la mascota, saluda. Tócalo" data-toca></span>
-    </div>
+<section class="escena">
+  <input class="opcion" type="radio" name="app" id="ver-shop" checked>
+  <input class="opcion" type="radio" name="app" id="ver-connect">
+  <input class="opcion" type="radio" name="app" id="ver-music">
+  <div class="haz" aria-hidden="true"></div>
+  <div class="envoltura mascota">
+    <span class="sprite s-comprar solo-shop" role="img" aria-label="ARVIKO, la mascota. Tócalo" data-toca></span>
+    <span class="sprite s-saludo solo-connect" role="img" aria-label="ARVIKO, la mascota. Tócalo" data-toca></span>
+    <span class="sprite s-baile solo-music" role="img" aria-label="ARVIKO, la mascota. Tócalo" data-toca></span>
   </div>
-</section>
-
-<section id="apps">
-  <div class="envoltura">
-    <div class="titulo"><span class="sprite s-baile" aria-hidden="true"></span><h2>Apps</h2></div>
-    <div class="apps">
-      <article class="app caja">
-        <div class="app-cabeza">
-          <span class="sprite s-comprar" aria-hidden="true"></span>
-          <div><h3 translate="no"><a href="shop/index.html" style="color:inherit;text-decoration:none">ARVIKO&nbsp;Shop</a></h3><p class="tipo">App para Android, versión oficial</p></div>
-        </div>
-        <p>Busca en tus grupos de compraventa y te dice dónde sale más barato lo que necesitas.</p>
-        <p class="datos">Usa la API de Telegram, pero es una app independiente y no está afiliada.</p>
+  <div class="envoltura saludo">
+    <h1>Apps útiles para el día a día en Cuba</h1>
+    <p class="intro">Para Android, de código abierto y sin cuentas para descargarlas. Elige la tuya.</p>
+  </div>
+  <div class="pestanas" id="apps">
+    <label class="pestana de-shop" for="ver-shop" translate="no">Shop</label>
+    <label class="pestana de-connect" for="ver-connect" translate="no">Connect</label>
+    <label class="pestana de-music" for="ver-music" translate="no">Music</label>
+  </div>
+  <div class="envoltura fichas">
+    <article class="ficha-app solo-shop">
+      <h2 class="oculto" translate="no">ARVIKO Shop</h2>
+      <p class="que-es">Busca en tus grupos de compraventa y te dice dónde sale más barato lo que necesitas.</p>
 <!--
   Botón «Descargar ARVIKO» para https://arviko-app.github.io/
   Pégalo donde quieras que salga el botón (dentro de <body>). Todo va en este bloque: estilo, botón y script.
@@ -123,89 +121,109 @@
 })();
 </script>
 <p class="alt-descarga" data-apklis hidden><a href="APKLIS_URL" rel="noopener">¿No te abre GitHub? Descárgala desde Apklis</a></p>
-        <div class="acciones">
-          <a class="mas" href="shop/index.html#novedades">Ver novedades y fotos</a>
-        </div>
-      </article>
-      <article class="app caja">
-        <div class="app-cabeza">
-          <span class="sprite s-saludo" aria-hidden="true"></span>
-          <div><h3 translate="no"><a href="connect/" style="color:inherit;text-decoration:none">ARVIKO&nbsp;Connect</a></h3><p class="tipo">App para Android, versión oficial</p></div>
-        </div>
-        <p>Tu línea Cubacel y tu Nauta, claras y a mano: saldo, datos, planes, transferencias y Nauta Wi-Fi.</p>
-        <p class="datos">App independiente: no es de ETECSA ni está vinculada a ETECSA.</p>
+      <p class="independiente">Usa la API de Telegram, pero es una app independiente y no está afiliada.</p>
+    </article>
+    <article class="ficha-app solo-connect">
+      <h2 class="oculto" translate="no">ARVIKO Connect</h2>
+      <p class="que-es">Tu línea Cubacel y tu Nauta, claras y a mano: saldo, datos, planes, transferencias y Nauta Wi-Fi.</p>
 <div class="arviko-descarga">
-  <a class="boton" href="connect/ARVIKO-Connect-1.7.0.apk" download="ARVIKO-Connect-1.7.0.apk">⬇ Descargar ARVIKO Connect</a>
+  <a class="boton" id="descarga-connect" href="connect/ARVIKO-Connect-1.7.0.apk" download="ARVIKO-Connect-1.7.0.apk">⬇ Descargar ARVIKO Connect</a>
   <div class="detalle">Versión 1.7.0 · 3 MB · Android 8 o posterior</div>
 </div>
-        <div class="acciones">
-          <a class="mas" href="connect/">Ver novedades y fotos</a>
-        </div>
-      </article>
-      <article class="app caja">
-        <div class="app-cabeza">
-          <span class="sprite s-baile" aria-hidden="true"></span>
-          <div><h3 translate="no"><a href="music/index.html" style="color:inherit;text-decoration:none">ARVIKO&nbsp;Music</a></h3><p class="tipo">App para Android, versión 0.9.2</p></div>
-        </div>
-        <p>Tu música, sin complicaciones: letras, listas, modo carro y tus números del año. Funciona sin internet.</p>
-        <p class="datos">Usa la API de Telegram, pero es una app independiente y no está afiliada.</p>
-        <div class="arviko-descarga">
-          <a class="boton" href="music/ARVIKO-Music-0.9.2.apk" download="ARVIKO-Music-0.9.2.apk">⬇ Descargar ARVIKO Music</a>
-          <div class="detalle">Versión 0.9.2 · 23 MB · Android 8 o posterior</div>
-        </div>
-        <div class="acciones">
-          <a class="mas" href="music/">Ver novedades y fotos</a>
-        </div>
-      </article>
-      <div class="proxima">
-        <div><span class="sprite s-dormir" aria-hidden="true"></span><p>Aquí irá la próxima.<br>Síguenos para enterarte.</p></div>
-      </div>
-    </div>
+      <p class="independiente">App independiente: no es de ETECSA ni está vinculada a ETECSA.</p>
+    </article>
+    <article class="ficha-app solo-music">
+      <h2 class="oculto" translate="no">ARVIKO Music</h2>
+      <p class="que-es">Tu música, sin complicaciones: letras, listas, modo carro y tus números del año. Funciona sin internet.</p>
+<div class="arviko-descarga">
+  <a class="boton" id="descarga-music" href="music/ARVIKO-Music-0.9.2.apk" download="ARVIKO-Music-0.9.2.apk">⬇ Descargar ARVIKO Music</a>
+  <div class="detalle">Versión 0.9.2 · 23 MB · Android 8 o posterior</div>
+</div>
+      <p class="independiente">Usa la API de Telegram, pero es una app independiente y no está afiliada.</p>
+    </article>
+  </div>
+  <div class="trio" aria-hidden="true">
+    <label class="tel tel-shop" for="ver-shop"><img src="img/inicio/shop-1.webp" width="440" height="876" alt=""></label>
+    <label class="tel tel-connect" for="ver-connect"><img src="img/inicio/connect-1.webp" width="440" height="977" alt=""></label>
+    <label class="tel tel-music" for="ver-music"><img src="img/inicio/music-1.webp" width="440" height="973" alt=""></label>
   </div>
 </section>
 
-<section id="arviko" class="noche">
+<section class="sala">
   <div class="envoltura">
-    <div class="quien">
-      <span class="sprite s-candado" role="img" aria-label="ARVIKO cuida tus datos"></span>
-      <div>
-        <h2 style="font-size:clamp(1.7rem,4vw,2.4rem);color:#fff;margin-bottom:14px">Quién soy</h2>
-        <p>Soy un bloque azul con pico de estrella. Vivo dentro de cada app del proyecto: busco contigo, bailo cuando trabajo y me duermo cuando no hay nada que hacer.</p>
-        <p>El proyecto ARVIKO hace herramientas que se entienden a la primera y respetan a quien las usa.</p>
-        <p><a class="mas" href="sobre/index.html">Conoce mi historia</a></p>
-      </div>
+    <div>
+      <h2>Encuentra dónde sale más barato</h2>
+      <p class="grande"><strong translate="no">ARVIKO Shop.</strong> Escribe «aceite hasta 1000» y compara por libra, kilo, litro o unidad. Guarda una búsqueda y te avisa cuando salga una oferta nueva.</p>
+      <p>También arma tu lista de la compra, con el total y una foto para compartir.</p>
+      <p class="acciones"><a class="btn" href="https://github.com/SirRozerov/ARVIKO-Shop/releases" data-copia="arviko-boton">Descargar Shop</a> <a class="mas" href="shop/index.html#novedades">Ver novedades y fotos</a></p>
     </div>
-    <div class="valores">
-      <div class="valor caja"><h3>Código abierto</h3><p>Cualquiera puede ver cómo están hechas las apps por dentro.</p></div>
-      <div class="valor caja"><h3>Tu privacidad primero</h3><p>Sin publicidad y sin rastreo. Tus datos son tuyos.</p></div>
-      <div class="valor caja"><h3>Pensadas para Cuba</h3><p>Funcionan con conexiones lentas y teléfonos sencillos. La descarga pesa unos 44&nbsp;MB, mejor con wifi.</p></div>
-    </div>
+    <div class="duo"><div class="tel"><img src="img/inicio/shop-1.webp" width="440" height="876" alt="Búsqueda de arroz con el precio por libra de cada oferta" loading="lazy"></div><div class="tel"><img src="img/inicio/shop-2.webp" width="440" height="876" alt="Foto de la lista de la compra con el total" loading="lazy"></div></div>
   </div>
 </section>
 
-<section id="contacto">
+<section class="sala al-reves">
   <div class="envoltura">
-    <div class="titulo"><span class="sprite s-anuncio" aria-hidden="true"></span><h2>Hablemos</h2></div>
-    <div class="enlaces">
-      <a class="enlace caja" href="https://www.instagram.com/arviko.app" rel="noopener"><b>Instagram</b><span>@arviko.app, novedades y videos</span></a>
-      <a class="enlace caja" href="https://whatsapp.com/channel/0029Vb9UwaRF6sn1kFGo6n2e" rel="noopener"><b>Canal de WhatsApp</b><span>Avisos de versiones nuevas</span></a>
-      <a class="enlace caja" href="mailto:arviko.app@gmail.com?subject=Reporte%20ARVIKO"><b>Reportar un error</b><span>arviko.app@gmail.com</span></a>
-      <a class="enlace caja" href="https://github.com/SirRozerov/ARVIKO-Shop" rel="noopener"><b>Código abierto</b><span>El código de ARVIKO Shop en GitHub</span></a>
+    <div>
+      <h2>Tu línea y tu Nauta, de un vistazo</h2>
+      <p class="grande"><strong translate="no">ARVIKO Connect.</strong> Saldo, datos, minutos y SMS juntos al abrir la app. Compra planes, transfiere saldo y conéctate a la <span class="junto">Wi-Fi</span> de ETECSA con un toque.</p>
+      <p>Te avisa del día de recarga, del saldo bajo y del paquete que se va a vencer.</p>
+      <p class="acciones"><a class="btn" href="connect/index.html#descargar" data-copia="descarga-connect">Descargar Connect</a> <a class="mas" href="connect/index.html">Ver novedades y fotos</a></p>
     </div>
-    <div class="asomo" aria-hidden="true"><span class="sprite s-baile"></span></div>
+    <div class="duo"><div class="tel"><img src="img/inicio/connect-1.webp" width="440" height="977" alt="Inicio con el saldo, los datos y los minutos" loading="lazy"></div><div class="tel"><img src="img/inicio/connect-2.webp" width="440" height="977" alt="Conexión Nauta con el tiempo que queda" loading="lazy"></div></div>
+  </div>
+</section>
+
+<section class="sala">
+  <div class="envoltura">
+    <div>
+      <h2>Tu música, también sin internet</h2>
+      <p class="grande"><strong translate="no">ARVIKO Music.</strong> Letras que siguen la canción, ecualizador, listas y un modo carro con botones enormes.</p>
+      <p>Pasa canciones a otro teléfono por <span class="junto">Wi-Fi</span> sin gastar datos, y mira lo que más escuchaste en el año.</p>
+      <p class="acciones"><a class="btn" href="music/index.html#descargar" data-copia="descarga-music">Descargar Music</a> <a class="mas" href="music/index.html">Ver novedades y fotos</a></p>
+    </div>
+    <div class="duo"><div class="tel"><img src="img/inicio/music-1.webp" width="440" height="973" alt="Reproductor con la portada de la canción" loading="lazy"></div><div class="tel"><img src="img/inicio/music-2.webp" width="440" height="973" alt="Tus números de la semana" loading="lazy"></div></div>
+  </div>
+</section>
+
+<section class="proyecto">
+  <div class="envoltura">
+    <h2>Hechas para que se entiendan a la primera</h2>
+    <div>
+      <dl>
+        <div><dt>Tu privacidad primero</dt><dd>ARVIKO no pone publicidad ni te rastrea. Tus datos son tuyos.</dd></div>
+        <div><dt>Código abierto</dt><dd>Cualquiera puede ver cómo están hechas las apps por dentro.</dd></div>
+        <div><dt>Pensadas para Cuba</dt><dd>Funcionan con conexiones lentas y teléfonos sencillos.</dd></div>
+      </dl>
+      <p><a class="mas" href="sobre/index.html">Conoce la historia de ARVIKO</a></p>
+    </div>
   </div>
 </section>
 
 </main>
 
-<footer>
-  <div class="envoltura">
-    <span class="sprite s-dormir" role="img" aria-label="ARVIKO duerme"></span>
+<footer id="contacto">
+  <div class="envoltura columnas">
     <div>
-      <p class="marca" style="font-size:1.2rem" translate="no">ARVIKO</p>
-      <p class="aviso">ARVIKO Shop: <a href="shop/privacidad.html">Política de privacidad</a> · <a href="shop/terminos.html">Términos de uso</a> · <a href="mailto:arviko.app@gmail.com">arviko.app@gmail.com</a></p>
-      <p class="aviso">Proyecto ARVIKO. Las apps son de código abierto y se ofrecen sin garantía.</p>
+      <p class="marca" translate="no">ARVIKO</p>
+      <p class="aviso">Las apps son de código abierto y se ofrecen sin garantía. Míralo en GitHub: <a class="enlinea" href="https://github.com/SirRozerov/ARVIKO-Shop" rel="noopener">Shop</a>, <a class="enlinea" href="https://github.com/SirRozerov/ARVIKO-Connect" rel="noopener">Connect</a> y <a class="enlinea" href="https://github.com/SirRozerov/ARVIKO-Music" rel="noopener">Music</a>.</p>
       <p class="aviso">Letras Pixelify Sans y Atkinson Hyperlegible (licencia OFL).</p>
+    </div>
+    <div><h2>Contacto</h2>
+      <a href="https://www.instagram.com/arviko.app" rel="noopener">Instagram</a>
+      <a href="https://whatsapp.com/channel/0029Vb9UwaRF6sn1kFGo6n2e" rel="noopener">Canal de WhatsApp</a>
+      <a href="mailto:arviko.app@gmail.com?subject=Reporte%20ARVIKO">Reportar un error</a>
+      <a href="mailto:arviko.app@gmail.com">arviko.app@gmail.com</a>
+    </div>
+    <div><h2>Privacidad</h2>
+      <a href="shop/privacidad.html">Shop</a>
+      <a href="connect/privacidad.html">Connect</a>
+      <a href="music/privacidad.html">Music</a>
+    </div>
+    <div><h2>Términos</h2>
+      <a href="shop/terminos.html">Términos de Shop</a>
+      <a href="connect/terminos.html">Términos de Connect</a>
+      <a href="music/terminos.html">Términos de Music</a>
+      <a href="legal/index.html">Aviso legal de la web</a>
     </div>
   </div>
 </footer>
