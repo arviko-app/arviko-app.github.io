@@ -1,7 +1,7 @@
 {
-  "versionCode": 126,
-  "versionName": "1.6.1",
-  "url": "https://arviko-app.github.io/connect/ARVIKO-Connect-1.6.1.apk",
-  "sha256": "30a5e659389dd53af177343956d1b577385cd966ff03921798baf8af61cfd60d",
-  "notas": "Widgets en azul ARVIKO y Ayuda con los nombres de menú de ahora."
+  "versionCode": 129,
+  "versionName": "1.7.0",
+  "url": "https://arviko-app.github.io/connect/ARVIKO-Connect-1.7.0.apk",
+  "sha256": "521c41e54746aec156b93f6ac90593793b20af06dfc84b942af0f1aaed9b0ac8",
+  "notas": "Inicio renovado, barra inferior flotante y varios arreglos."
 }
