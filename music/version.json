@@ -1,7 +1,7 @@
 {
-  "versionCode": 92,
-  "versionName": "0.9.2",
-  "url": "https://arviko-app.github.io/music/ARVIKO-Music-0.9.2.apk",
-  "sha256": "de81a32173c9a17eaaca7162d386dc3fed59a8d78b4fc44f9ea4a0078f0c4b4a",
-  "notas": "Primera versión pública: letras, listas que se hacen solas, modo carro, tus números y pasar música sin internet."
+  "versionCode": 101,
+  "versionName": "0.10.1",
+  "url": "https://arviko-app.github.io/music/ARVIKO-Music-0.10.1.apk",
+  "sha256": "84485943c30f552f04fa20b89f09460eff82454aab41d27b6ab0b13e69f405fc",
+  "notas": "Modo claro, oscuro o negro con diez colores, listas y Cola más cómodas, abrir audios desde otras apps y borrar o enviar varias canciones a la vez."
 }
