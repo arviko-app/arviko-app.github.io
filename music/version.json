@@ -1,7 +1,7 @@
 {
-  "versionCode": 101,
-  "versionName": "0.10.1",
-  "url": "https://arviko-app.github.io/music/ARVIKO-Music-0.10.1.apk",
-  "sha256": "84485943c30f552f04fa20b89f09460eff82454aab41d27b6ab0b13e69f405fc",
-  "notas": "Modo claro, oscuro o negro con diez colores, listas y Cola más cómodas, abrir audios desde otras apps y borrar o enviar varias canciones a la vez."
+  "versionCode": 113,
+  "versionName": "0.11.0",
+  "url": "https://arviko-app.github.io/music/ARVIKO-Music-0.11.0.apk",
+  "sha256": "1dc083d8bb9445a48939b30dc104277c5099a8bd141289bd36649d49f1407381",
+  "notas": "Tus videos, reels y series en la app, guardar un video como música, subtítulos, Telegram conectado al volver y la portada quieta si quieres."
 }
