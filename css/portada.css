@@ -22,17 +22,19 @@
 
 .trio{position:relative;height:540px;margin-top:40px;-webkit-mask-image:linear-gradient(#000 68%,transparent);mask-image:linear-gradient(#000 68%,transparent)}
 .trio .tel{position:absolute;left:50%;top:6px;width:290px;margin-left:-145px;cursor:pointer;z-index:1;--x:236px;
-  transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .5s}
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .5s,opacity .5s}
 
 /* Cada opción marcada enseña su mascota y su ficha, y trae su teléfono al centro.
    Se usa «~» y no :has() porque muchos teléfonos de aquí tienen navegadores viejos. */
-#ver-shop:checked~.mascota .solo-shop,#ver-connect:checked~.mascota .solo-connect,#ver-music:checked~.mascota .solo-music{display:inline-block}
-#ver-shop:checked~.fichas .solo-shop,#ver-connect:checked~.fichas .solo-connect,#ver-music:checked~.fichas .solo-music{visibility:visible}
-#ver-shop:checked~.pestanas .de-shop,#ver-connect:checked~.pestanas .de-connect,#ver-music:checked~.pestanas .de-music{background:#2B2F39;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-#ver-shop:focus-visible~.pestanas .de-shop,#ver-connect:focus-visible~.pestanas .de-connect,#ver-music:focus-visible~.pestanas .de-music{outline:3px solid var(--foco);outline-offset:2px}
-#ver-shop:checked~.trio .tel-shop,#ver-connect:checked~.trio .tel-connect,#ver-music:checked~.trio .tel-music{z-index:3}
-#ver-shop:checked~.trio .tel-music,#ver-connect:checked~.trio .tel-shop,#ver-music:checked~.trio .tel-connect{transform:perspective(1400px) translate(calc(-1*var(--x)),56px) rotateY(24deg);filter:brightness(.62)}
-#ver-shop:checked~.trio .tel-connect,#ver-connect:checked~.trio .tel-music,#ver-music:checked~.trio .tel-shop{transform:perspective(1400px) translate(var(--x),56px) rotateY(-24deg);filter:brightness(.62)}
+#ver-shop:checked~.mascota .solo-shop,#ver-connect:checked~.mascota .solo-connect,#ver-music:checked~.mascota .solo-music,#ver-tv:checked~.mascota .solo-tv{display:inline-block}
+#ver-shop:checked~.fichas .solo-shop,#ver-connect:checked~.fichas .solo-connect,#ver-music:checked~.fichas .solo-music,#ver-tv:checked~.fichas .solo-tv{visibility:visible}
+#ver-shop:checked~.pestanas .de-shop,#ver-connect:checked~.pestanas .de-connect,#ver-music:checked~.pestanas .de-music,#ver-tv:checked~.pestanas .de-tv{background:#2B2F39;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+#ver-shop:focus-visible~.pestanas .de-shop,#ver-connect:focus-visible~.pestanas .de-connect,#ver-music:focus-visible~.pestanas .de-music,#ver-tv:focus-visible~.pestanas .de-tv{outline:3px solid var(--foco);outline-offset:2px}
+#ver-shop:checked~.trio .tel-shop,#ver-connect:checked~.trio .tel-connect,#ver-music:checked~.trio .tel-music,#ver-tv:checked~.trio .tel-tv{z-index:3}
+#ver-shop:checked~.trio .tel-tv,#ver-connect:checked~.trio .tel-shop,#ver-music:checked~.trio .tel-connect,#ver-tv:checked~.trio .tel-music{transform:perspective(1400px) translate(calc(-1*var(--x)),56px) rotateY(24deg);filter:brightness(.62)}
+#ver-shop:checked~.trio .tel-connect,#ver-connect:checked~.trio .tel-music,#ver-music:checked~.trio .tel-tv,#ver-tv:checked~.trio .tel-shop{transform:perspective(1400px) translate(var(--x),56px) rotateY(-24deg);filter:brightness(.62)}
+/* Son cuatro apps y caben tres teléfonos: el que no toca se esconde detrás del central. */
+#ver-shop:checked~.trio .tel-music,#ver-connect:checked~.trio .tel-tv,#ver-music:checked~.trio .tel-shop,#ver-tv:checked~.trio .tel-connect{opacity:0;transform:scale(.8);z-index:0}
 
 .sala{padding:72px 0}
 .sala .envoltura{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
@@ -63,7 +65,7 @@
   .saludo h1{font-size:clamp(2.5rem,12vw,4rem);margin-top:26px}
   .saludo .intro{font-size:1.1rem;margin:16px auto 24px}
   .saludo .intro,.que-es,.independiente,.escena .detalle{text-wrap:balance}
-  .pestana{min-width:0;padding:12px 20px;font-size:1.05rem}
+  .pestana{min-width:0;padding:12px 16px;font-size:1.05rem}
   .escena .arviko-descarga a.boton{display:inline-flex;padding:0 22px}
   .trio{height:470px;margin-top:34px}
   .trio .tel{width:250px;margin-left:-125px;--x:185px}
@@ -94,4 +96,4 @@
   .trio .tel{width:45vw;margin-left:-22.5vw;--x:29vw}
 }
 @media (prefers-reduced-motion:reduce){.trio .tel,.pestana{transition:none}}
-@media (max-width:380px){.escena .arviko-descarga .detalle{font-size:.92rem;margin-left:-10px;margin-right:-10px}}
+@media (max-width:380px){.pestana{padding:12px 11px}.escena .arviko-descarga .detalle{font-size:.92rem;margin-left:-10px;margin-right:-10px}}

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARVIKO TV, tus series y películas en orden</title>
+<meta name="description" content="ARVIKO TV organiza y reproduce las series y películas que ya tienes en tu Android: portadas, temporadas y por dónde ibas. Sin costo y sin registrarte.">
+<meta name="theme-color" content="#0B0C0F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ARVIKO">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://arviko-app.github.io/tv/">
+<meta property="og:title" content="ARVIKO TV">
+<meta property="og:description" content="Tus series y películas, en orden. Descárgala directamente, sin registrarte.">
+<meta property="og:image" content="https://arviko-app.github.io/img/enlace-tv.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ARVIKO TV: tus series y películas, en orden">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arviko-app.github.io/img/enlace-tv.jpg">
+<link rel="icon" href="../img/arviko.png">
+<link rel="preload" href="../fonts/pixelify-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/estilo.css">
+<style>
+  .arviko-descarga { text-align: center; margin: 24px auto; font-family: system-ui, sans-serif; }
+  .arviko-descarga a.boton {
+    display: inline-block; padding: 16px 32px; border-radius: 16px;
+    background: linear-gradient(135deg, #12C8F0, #0A6CFF); color: #fff;
+    font-size: 1.2rem; font-weight: 700; text-decoration: none;
+    box-shadow: 0 6px 18px rgba(10, 108, 255, .35); transition: transform .15s;
+  }
+  .arviko-descarga a.boton:hover, .arviko-descarga a.boton:focus { transform: scale(1.04); }
+  .arviko-descarga .detalle { margin-top: 8px; font-size: .9rem; opacity: .75; }
+  .telefono img { height: auto; }
+  /* Dos fotos por fila también en los móviles estrechos. */
+  @media (max-width: 480px) {
+    #capturas .pantallas { gap: 16px 14px; }
+    #capturas .telefono { width: calc(50% - 10px); box-sizing: border-box; }
+    #capturas .telefono img { width: 100%; }
+  }
+  .huella { font-family: monospace; font-size: .8rem; word-break: break-all; }
+</style>
+</head>
+<body>
+<a class="saltar" href="#descargar">Saltar a la descarga</a>
+<header>
+  <div class="envoltura">
+    <a class="marca" href="../index.html" translate="no"><span class="sprite s-reposo" aria-hidden="true"></span>ARVIKO</a>
+    <nav aria-label="Secciones">
+      <a href="#que-hace">Qué hace</a>
+      <a class="opc largo" href="#novedades">Novedades</a>
+      <a class="opc largo" href="#instalar">Instalar</a>
+      <a class="opc largo" href="#preguntas">Preguntas</a>
+      <a class="opc" href="../index.html#apps">Más apps</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="app-portada">
+  <div class="envoltura">
+    <span class="sprite s-cine" role="img" aria-label="ARVIKO come palomitas. Tócalo" data-toca></span>
+    <div>
+      <a class="volver" href="../index.html#apps">← Todas las apps</a>
+      <h1 translate="no">ARVIKO&nbsp;TV</h1>
+      <p class="tipo">App para Android, versión 0.8.3</p>
+      <p class="intro">Tus series y películas, en orden. Reconozco los videos que ya tienes en el teléfono, les pongo su portada y recuerdo por dónde ibas.</p>
+      <div id="descargar" class="arviko-descarga">
+        <a class="boton" href="ARVIKO-TV-0.8.3.apk" download="ARVIKO-TV-0.8.3.apk">⬇ Descargar ARVIKO TV</a>
+        <div class="detalle">Versión 0.8.3 · 37 MB · Android 8 o posterior</div>
+      </div>
+      <p class="dato">Sin costo y sin registrarte. No trae series ni películas: trabaja con tus propios archivos.</p>
+    </div>
+  </div>
+</section>
+
+<section id="que-hace">
+  <div class="envoltura">
+    <div class="titulo"><span class="sprite s-buscar" aria-hidden="true"></span><h2>Lo que hago por ti</h2></div>
+    <div class="funciones">
+      <article class="funcion caja"><h3>Cada serie en su sitio</h3><p>Junto los capítulos por serie y temporada, con portada, sinopsis y reparto. Los videos sueltos van aparte.</p></article>
+      <article class="funcion caja"><h3>Sigo donde lo dejaste</h3><p>Lo que tienes a medias sale al abrir la app, con lo que falta de cada capítulo.</p></article>
+      <article class="funcion caja"><h3>Entiendo los nombres raros</h3><p>«T1E03», «Temporada 1 - 3», «1x03»… Y si un archivo está mal nombrado, te propongo el arreglo, lo ves antes y se puede deshacer.</p></article>
+      <article class="funcion caja"><h3>Un reproductor cómodo</h3><p>Candado, girar la pantalla, velocidad, ventana flotante, y el audio y los subtítulos a tu gusto.</p></article>
+      <article class="funcion caja"><h3>Qué capítulos te faltan</h3><p>La ficha de cada serie dice cuáles no tienes de los que ya se estrenaron.</p></article>
+      <article class="funcion caja"><h3>¿No sabes qué ver?</h3><p>Toca «Sorpresa» y una cinta de cine elige por ti entre lo que ya tienes. Y en «Mi lista» guardas algo para luego.</p></article>
+      <article class="funcion caja"><h3>Espacio bajo control</h3><p>Te digo cuánto ocupa cada serie y qué puedes borrar porque ya lo viste. Siempre pregunto antes.</p></article>
+      <article class="funcion caja"><h3>Carpeta privada</h3><p>Con PIN. Lo que guardes ahí no sale en Inicio ni en Buscar.</p></article>
+      <article class="funcion caja"><h3>Funciona sin internet</h3><p>Las portadas y los datos se quedan guardados en el teléfono después de la primera vez.</p></article>
+      <article class="funcion caja"><h3>Copia de seguridad</h3><p>Guarda lo que has visto y lo que corregiste, y recupéralo en otro teléfono.</p></article>
+      <article class="funcion caja"><h3>Conecta tu Telegram, si quieres</h3><p>Mira y guarda los videos de tus propios grupos y canales, solo donde está permitido guardar. Es opcional y entras con tu propia cuenta.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="novedades">
+  <div class="envoltura">
+    <div class="titulo"><span class="sprite s-anuncio" aria-hidden="true"></span><h2>Novedades</h2></div>
+    <article class="novedad caja">
+      <h3>Versión 0.8.3</h3>
+      <p class="fecha">27 de diciembre de 2026</p>
+      <ul>
+        <li><strong>Primera versión pública:</strong> tu biblioteca con portadas, «Seguir viendo», reproductor propio, «Arreglar nombres», Espacio, carpeta privada y copia de seguridad.</li>
+        <li><strong>Es una versión temprana:</strong> si algo falla, cuéntamelo desde Ajustes, en «Reportar un fallo o sugerir».</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="capturas">
+  <div class="envoltura">
+    <div class="titulo"><span class="sprite s-reposo" aria-hidden="true"></span><h2>Así me veo</h2></div>
+    <div class="pantallas" style="margin-top:0">
+      <figure class="telefono"><img src="img/foto-inicio.jpg" width="200" height="442" loading="lazy" alt="Inicio con lo que estás viendo, lo que tienes a medias, tus series y tus películas"><figcaption>Inicio</figcaption></figure>
+      <figure class="telefono"><img src="img/foto-serie.jpg" width="200" height="442" loading="lazy" alt="Ficha de una serie con sus temporadas y capítulos"><figcaption>Una serie</figcaption></figure>
+      <figure class="telefono"><img src="img/foto-buscar.jpg" width="200" height="442" loading="lazy" alt="Buscar por título o por género"><figcaption>Buscar</figcaption></figure>
+      <figure class="telefono"><img src="img/foto-pelicula.jpg" width="200" height="442" loading="lazy" alt="Ficha de una película con el botón para reproducirla"><figcaption>Una película</figcaption></figure>
+      <figure class="telefono"><img src="img/foto-nombres.jpg" width="200" height="442" loading="lazy" alt="Arreglar nombres: cada serie es una carpeta y se ve el nombre de antes y el nuevo"><figcaption>Arreglar nombres</figcaption></figure>
+      <figure class="telefono"><img src="img/foto-espacio.jpg" width="200" height="442" loading="lazy" alt="Cuánto ocupa cada serie y qué se puede borrar porque ya se vio"><figcaption>Espacio</figcaption></figure>
+      <figure class="telefono"><img src="img/foto-descargas.jpg" width="200" height="442" loading="lazy" alt="Videos que se guardan desde tus propios grupos, uno detrás de otro"><figcaption>Tu Telegram</figcaption></figure>
+      <figure class="telefono"><img src="img/foto-ajustes.jpg" width="200" height="442" loading="lazy" alt="Ajustes, con todo en secciones que se despliegan"><figcaption>Ajustes</figcaption></figure>
+    </div>
+    <p class="nota">Imágenes ilustrativas: las series, las películas, las portadas y los grupos son inventados.</p>
+  </div>
+</section>
+
+<section id="instalar">
+  <div class="envoltura">
+    <div class="titulo"><span class="sprite s-comprar" aria-hidden="true"></span><h2>Cómo instalarla</h2></div>
+    <div class="pasos">
+      <div class="paso caja"><span class="n">Paso 1</span><h3>Descarga</h3><p>Toca «Descargar ARVIKO TV». Pesa unos 37&nbsp;MB. El archivo se guarda en Descargas.</p></div>
+      <div class="paso caja"><span class="n">Paso 2</span><h3>Permite instalar</h3><p>Abre el archivo. Si Android dice que no puede instalar apps de esta fuente, toca <strong>Ajustes</strong>, activa <strong>Permitir de esta fuente</strong> y vuelve atrás.</p></div>
+      <div class="paso caja"><span class="n">Paso 3</span><h3>Instala y abre</h3><p>Toca <strong>Instalar</strong> y luego <strong>Abrir</strong>. Me dices dónde están tus videos y ya está.</p></div>
+    </div>
+    <p class="dato">Para actualizar, instala la versión nueva encima: lo que has visto se queda. Necesitas Android 8 o superior. Funciona en teléfonos de 64 y de 32 bits.</p>
+  </div>
+</section>
+
+<section id="preguntas">
+  <div class="envoltura">
+    <div class="titulo"><span class="sprite s-buscar" aria-hidden="true"></span><h2>Preguntas frecuentes</h2></div>
+    <div class="faq">
+      <details><summary>¿Es seguro instalarla?</summary><p>Como no está en Google Play, Play Protect puede avisarte de que es una app desconocida: toca <strong>«Más detalles»</strong> y luego <strong>«Instalar de todas formas»</strong>. Descárgala solo desde esta página o recíbela de alguien de confianza.</p><p>Si sabes comprobarlo, esta es la huella SHA-256 del certificado de firma, la misma en todas las versiones:</p><p><code class="huella">B5:AE:02:57:63:A9:6C:D7:21:4E:93:91:14:E4:C2:A4:A8:E5:55:2B:16:00:E1:C5:B7:70:C7:62:FB:8C:86:F6</code></p><p>Y este es el código SHA-256 del archivo ARVIKO-TV-0.8.3.apk:</p><p><code class="huella">SHA256_APK</code></p></details>
+      <details><summary>¿Trae series o películas?</summary><p>No. No trae, no recomienda y no enlaza ninguna. Organizo los videos que ya tienes en el teléfono y, si conectas tu Telegram, los de los grupos y canales que tú añadas. Guarda solo lo que tengas derecho a guardar.</p></details>
+      <details><summary>¿Cuesta algo?</summary><p>Es sin costo y no pongo anuncios. En algunos canales, Telegram pone los suyos y pide a todas las apps que los enseñen.</p></details>
+      <details><summary>¿Gasta datos?</summary><p>Para ver tus videos, no. Uso internet para traer las portadas la primera vez, para mirar si hay una versión nueva y, si lo conectas, para Telegram. Las descargas pueden esperar al Wi-Fi.</p></details>
+      <details><summary>No reconoce una de mis series</summary><p>Casi siempre es por el nombre del archivo. Entra en <strong>Ajustes, Tus videos, «Arreglar nombres»</strong>: te enseño cómo quedaría antes de cambiar nada. También puedes elegir tú el título en la ficha.</p></details>
+      <details><summary>¿Cambia o borra mis archivos?</summary><p>Solo si tú lo pides. «Arreglar nombres» cambia nombres y se puede deshacer. Borrar desde Espacio es definitivo, y por eso siempre pregunto antes.</p></details>
+      <details><summary>¿Qué permisos pide?</summary><p><strong>Videos</strong> para encontrar los tuyos, y <strong>notificaciones</strong> para los controles y el avance de las descargas. También puedes darme solo unas carpetas.</p></details>
+      <details><summary>Cambio de teléfono, ¿pierdo por dónde iba?</summary><p>No. En Ajustes, «Guardar una copia» crea un archivo con lo que has visto y lo que corregiste. No lleva los videos ni la carpeta privada.</p></details>
+      <details><summary>Encontré un error, ¿qué hago?</summary><p>Escríbenos a <a href="mailto:arviko.app@gmail.com?subject=Reporte%20ARVIKO%20TV">arviko.app@gmail.com</a> contando qué pasó y el modelo de tu teléfono.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="privacidad" class="noche">
+  <div class="envoltura">
+    <div class="titulo"><span class="sprite s-candado" aria-hidden="true"></span><h2>Tus videos, en tu teléfono</h2></div>
+    <ul>
+      <li><strong>Sin servidor.</strong> Sin cuentas de ARVIKO y sin estadísticas.</li>
+      <li><strong>Tus videos no salen del teléfono.</strong> A TMDB solo le mando el título, para buscar la portada.</li>
+      <li><strong>Telegram es opcional.</strong> Tu número y el código van directo a Telegram, y al desconectar se borra la sesión.</li>
+      <li><strong>Lo que has visto es tuyo.</strong> Se guarda solo en el teléfono y en las copias que hagas tú.</li>
+    </ul>
+    <p class="dato" style="margin-top:22px">Detalles en la <a href="privacidad.html">política de privacidad</a> y los <a href="terminos.html">términos de uso</a>.</p>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="envoltura">
+    <div class="titulo"><span class="sprite s-anuncio" aria-hidden="true"></span><h2>Hablemos</h2></div>
+    <div class="enlaces">
+      <a class="enlace caja" href="https://www.instagram.com/arviko.app" rel="noopener"><b>Instagram</b><span>@arviko.app, novedades y videos</span></a>
+      <a class="enlace caja" href="https://whatsapp.com/channel/0029Vb9UwaRF6sn1kFGo6n2e" rel="noopener"><b>Canal de WhatsApp</b><span>Avisos de versiones nuevas</span></a>
+      <a class="enlace caja" href="mailto:arviko.app@gmail.com?subject=Reporte%20ARVIKO%20TV"><b>Reportar un error</b><span>arviko.app@gmail.com</span></a>
+    </div>
+    <div class="asomo" aria-hidden="true"><span class="sprite s-baile"></span></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="envoltura">
+    <span class="sprite s-dormir" role="img" aria-label="ARVIKO duerme"></span>
+    <div>
+      <p class="marca" style="font-size:1.2rem" translate="no">ARVIKO</p>
+      <p class="aviso"><a href="https://github.com/SirRozerov/ARVIKO-TV" rel="noopener" style="display:inline-block;padding:10px 0">Ver el código de ARVIKO TV</a> (licencia GPL-3.0). Hecha a partir de <a href="https://github.com/the-mskd-dev/Flux" rel="noopener">Flux</a>, de the-mskd-dev.</p>
+      <p class="aviso"><a href="privacidad.html">Política de privacidad</a> · <a href="terminos.html">Términos de uso</a> · <a href="../legal/index.html">Aviso legal</a> · <a href="mailto:arviko.app@gmail.com">arviko.app@gmail.com</a></p>
+      <p class="aviso">ARVIKO TV usa la API de TMDB, pero no está avalada ni certificada por TMDB. También usa la API de Telegram, pero es independiente: no es de Telegram ni está respaldada por Telegram.</p>
+      <p class="aviso">Proyecto ARVIKO. Las apps son de código abierto y se ofrecen sin garantía.</p>
+      <p class="aviso">Letras Pixelify Sans y Atkinson Hyperlegible (licencia OFL).</p>
+    </div>
+  </div>
+</footer>
+<script src="../js/arviko.js" defer></script>
+</body>
+</html>

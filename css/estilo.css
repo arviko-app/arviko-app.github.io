@@ -35,6 +35,7 @@ nav a:hover{color:var(--enlace)}
 .s-candado{background-image:url(../img/arviko-candado.png);--n:4;--d:1.4s}
 .s-dormir{background-image:url(../img/arviko-dormir.png);--n:2;--d:1.2s}
 .s-baile{background-image:url(../img/arviko-baile.png);--n:8;--d:1.28s}
+.s-cine{background-image:url(../img/arviko-cine.png);--n:8;--d:4.2s}
 .s-anuncio{background-image:url(../img/arviko-anuncio.png);--n:4;--d:.9s}
 [data-toca]{cursor:pointer}
 

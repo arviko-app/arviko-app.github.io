@@ -43,11 +43,13 @@
   <input class="opcion" type="radio" name="app" id="ver-shop" checked>
   <input class="opcion" type="radio" name="app" id="ver-connect">
   <input class="opcion" type="radio" name="app" id="ver-music">
+  <input class="opcion" type="radio" name="app" id="ver-tv">
   <div class="haz" aria-hidden="true"></div>
   <div class="envoltura mascota">
     <span class="sprite s-comprar solo-shop" role="img" aria-label="ARVIKO, la mascota. Tócalo" data-toca></span>
     <span class="sprite s-saludo solo-connect" role="img" aria-label="ARVIKO, la mascota. Tócalo" data-toca></span>
     <span class="sprite s-baile solo-music" role="img" aria-label="ARVIKO, la mascota. Tócalo" data-toca></span>
+    <span class="sprite s-cine solo-tv" role="img" aria-label="ARVIKO, la mascota. Tócalo" data-toca></span>
   </div>
   <div class="envoltura saludo">
     <h1>Apps útiles para el día a día en Cuba</h1>
@@ -57,6 +59,7 @@
     <label class="pestana de-shop" for="ver-shop" translate="no">Shop</label>
     <label class="pestana de-connect" for="ver-connect" translate="no">Connect</label>
     <label class="pestana de-music" for="ver-music" translate="no">Music</label>
+    <label class="pestana de-tv" for="ver-tv" translate="no">TV</label>
   </div>
   <div class="envoltura fichas">
     <article class="ficha-app solo-shop">
@@ -141,11 +144,21 @@
 </div>
       <p class="independiente">Usa la API de Telegram, pero es una app independiente y no está afiliada.</p>
     </article>
+    <article class="ficha-app solo-tv">
+      <h2 class="oculto" translate="no">ARVIKO TV</h2>
+      <p class="que-es">Tus series y películas, en orden: portadas, temporadas y por dónde ibas. Con los videos que ya tienes.</p>
+<div class="arviko-descarga">
+  <a class="boton" id="descarga-tv" href="tv/ARVIKO-TV-0.8.3.apk" download="ARVIKO-TV-0.8.3.apk">⬇ Descargar ARVIKO TV</a>
+  <div class="detalle">Versión 0.8.3 · 37 MB · Android 8 o posterior</div>
+</div>
+      <p class="independiente">No trae series ni películas. Usa las API de TMDB y Telegram, pero es independiente y no está avalada por ellos.</p>
+    </article>
   </div>
   <div class="trio" aria-hidden="true">
     <label class="tel tel-shop" for="ver-shop"><img src="img/inicio/shop-1.webp" width="440" height="876" alt=""></label>
     <label class="tel tel-connect" for="ver-connect"><img src="img/inicio/connect-1.webp" width="440" height="977" alt=""></label>
     <label class="tel tel-music" for="ver-music"><img src="img/inicio/music-1.webp" width="440" height="973" alt=""></label>
+    <label class="tel tel-tv" for="ver-tv"><img src="img/inicio/tv-1.webp" width="440" height="974" alt=""></label>
   </div>
 </section>
 
@@ -185,6 +198,18 @@
   </div>
 </section>
 
+<section class="sala al-reves">
+  <div class="envoltura">
+    <div>
+      <h2>Tus series y películas, en orden</h2>
+      <p class="grande"><strong translate="no">ARVIKO TV.</strong> Reconoce los videos de tu teléfono, los junta por serie y temporada y les pone su portada.</p>
+      <p>Sigue cada capítulo donde lo dejaste y te dice qué puedes borrar porque ya lo viste.</p>
+      <p class="acciones"><a class="btn" href="tv/index.html#descargar" data-copia="descarga-tv">Descargar TV</a> <a class="mas" href="tv/index.html">Ver más y fotos</a></p>
+    </div>
+    <div class="duo"><div class="tel"><img src="img/inicio/tv-1.webp" width="440" height="974" alt="Inicio con lo que estás viendo y tus series" loading="lazy"></div><div class="tel"><img src="img/inicio/tv-2.webp" width="440" height="974" alt="Ficha de una serie con sus capítulos" loading="lazy"></div></div>
+  </div>
+</section>
+
 <section class="proyecto">
   <div class="envoltura">
     <h2>Hechas para que se entiendan a la primera</h2>
@@ -205,7 +230,7 @@
   <div class="envoltura columnas">
     <div>
       <p class="marca" translate="no">ARVIKO</p>
-      <p class="aviso">Las apps son de código abierto y se ofrecen sin garantía. Míralo en GitHub: <a class="enlinea" href="https://github.com/SirRozerov/ARVIKO-Shop" rel="noopener">Shop</a>, <a class="enlinea" href="https://github.com/SirRozerov/ARVIKO-Connect" rel="noopener">Connect</a> y <a class="enlinea" href="https://github.com/SirRozerov/ARVIKO-Music" rel="noopener">Music</a>.</p>
+      <p class="aviso">Las apps son de código abierto y se ofrecen sin garantía. Míralo en GitHub: <a class="enlinea" href="https://github.com/SirRozerov/ARVIKO-Shop" rel="noopener">Shop</a>, <a class="enlinea" href="https://github.com/SirRozerov/ARVIKO-Connect" rel="noopener">Connect</a>, <a class="enlinea" href="https://github.com/SirRozerov/ARVIKO-Music" rel="noopener">Music</a> y <a class="enlinea" href="https://github.com/SirRozerov/ARVIKO-TV" rel="noopener">TV</a>.</p>
       <p class="aviso">Letras Pixelify Sans y Atkinson Hyperlegible (licencia OFL).</p>
     </div>
     <div><h2>Contacto</h2>
@@ -218,11 +243,13 @@
       <a href="shop/privacidad.html">Shop</a>
       <a href="connect/privacidad.html">Connect</a>
       <a href="music/privacidad.html">Music</a>
+      <a href="tv/privacidad.html">TV</a>
     </div>
     <div><h2>Términos</h2>
       <a href="shop/terminos.html">Términos de Shop</a>
       <a href="connect/terminos.html">Términos de Connect</a>
       <a href="music/terminos.html">Términos de Music</a>
+      <a href="tv/terminos.html">Términos de TV</a>
       <a href="legal/index.html">Aviso legal de la web</a>
     </div>
   </div>
