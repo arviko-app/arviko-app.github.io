@@ -1,7 +1,7 @@
 {
-  "versionCode": 113,
-  "versionName": "0.11.0",
-  "url": "https://arviko-app.github.io/music/ARVIKO-Music-0.11.0.apk",
-  "sha256": "1dc083d8bb9445a48939b30dc104277c5099a8bd141289bd36649d49f1407381",
-  "notas": "Tus videos, reels y series en la app, guardar un video como música, subtítulos, Telegram conectado al volver y la portada quieta si quieres."
+  "versionCode": 116,
+  "versionName": "0.12.2",
+  "url": "https://arviko-app.github.io/music/ARVIKO-Music-0.12.2.apk",
+  "sha256": "1cf4e9e6141bb3636676412911b1d41179fdb70661dc63bc6e035a421a7693c1",
+  "notas": "Comparte tu canción en video, ajusta la letra si va adelantada o atrasada, y gana monedas escuchando para cambiar el icono y el aspecto de la app."
 }
