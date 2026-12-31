@@ -1,0 +1,29 @@
+{
+  "artistas": [
+    {
+      "nombre": "UNEDUKATED",
+      "descripcion": "Nacido en La Habana, hijo del mundo. Decodificando la señal divina desde 2022, cuando salió a la escena bajo el nombre UNEDUKATED. Es un artista multidisciplinario independiente que busca crear un nuevo sonido en Latinoamérica.",
+      "foto": "unedukated.jpg",
+      "telegram": "https://t.me/uneducat3d",
+      "youtube": "https://youtube.com/@unedukateddd",
+      "instagram": "https://instagram.com/unedukated_",
+      "muestras": [
+        {
+          "titulo": "RANGO",
+          "archivo": "rango.mp3",
+          "bytes": 1916400
+        },
+        {
+          "titulo": "MALDITO",
+          "archivo": "maldito.mp3",
+          "bytes": 2804566
+        },
+        {
+          "titulo": "*****/INSOMNIA",
+          "archivo": "insomnia.mp3",
+          "bytes": 2771136
+        }
+      ]
+    }
+  ]
+}
