@@ -42,3 +42,36 @@ document.querySelectorAll('[data-copia]').forEach(function(a){
     if(b.target)a.target=b.target;
   });
 });
+
+// GitHub Pages no cuenta descargas, pero GitHub sí cuenta las de Releases. Por eso cada
+// toque pide allí un archivo de una línea. Si falla, la descarga sigue igual.
+(function(){
+  var API='https://api.github.com/repos/';
+  var TOQUE='https://github.com/arviko-app/arviko-app.github.io/releases/download/contador-music/toque-descargar-music.txt';
+  var SIN_DATOS={credentials:'omit',referrerPolicy:'no-referrer'};
+  var contado=false;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a||contado||a.host!==location.host||!/\/music\/ARVIKO-Music-[\d.]+\.apk$/.test(a.pathname))return;
+    contado=true;
+    try{fetch(TOQUE,Object.assign({mode:'no-cors',cache:'no-store',keepalive:true},SIN_DATOS)).catch(function(){});}catch(_){}
+  });
+
+  var caja=document.getElementById('total-music');
+  if(!caja||!window.fetch)return;
+  function lee(ruta){
+    return fetch(API+ruta,SIN_DATOS).then(function(r){if(!r.ok)throw 0;return r.json();});
+  }
+  function suma(versiones){
+    return versiones.reduce(function(n,v){
+      return v.assets.reduce(function(m,x){return m+x.download_count;},n);
+    },0);
+  }
+  Promise.all([
+    lee('SirRozerov/ARVIKO-Music/releases?per_page=100'),
+    lee('arviko-app/arviko-app.github.io/releases/tags/contador-music')
+  ]).then(function(r){
+    caja.textContent=(suma(r[0])+suma([r[1]])).toLocaleString('es')+' descargas';
+    caja.hidden=false;
+  }).catch(function(){});
+})();
